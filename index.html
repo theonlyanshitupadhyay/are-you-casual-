@@ -109,6 +109,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{border-top:2px solid var(--ink);color:var(--dim);font-size:13px}.foot .in{max-width:1180px;margin:auto;padding:20px max(2.5vw,12px) 40px}.foot p{margin:4px 0;max-width:100ch}
 .logo em{font-style:normal;color:var(--volt)}
+.how{position:relative;z-index:3;flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;background:none;color:var(--dim);font:900 17px/1 var(--disp);cursor:pointer;transition:color var(--fast),background var(--fast)}
+.how:hover{color:var(--bg);background:var(--ink);border-color:var(--ink)}.pt.main .how{color:#4a3d18}.pt.main .how:hover{background:#14110c;color:var(--volt);border-color:#14110c}
+.at .how{position:absolute;top:12px;right:12px}.at .go{position:absolute;inset:0;z-index:1}
+#howdlg{max-width:min(480px,calc(100vw - 32px));width:100%;padding:0;border:2px solid var(--line2);border-top:6px solid var(--gc,var(--red));border-radius:3px;background:var(--s1);color:var(--ink);box-shadow:8px 8px 0 #070605}
+#howdlg::backdrop{background:rgba(8,7,6,.78)}.hw{padding:20px 22px 22px}.hw .eb{font:700 13px var(--cond);text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.hw h2{font-size:38px;font-weight:900;text-transform:uppercase;margin:2px 0 10px}.hw ul{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;color:var(--mut);font-size:15.5px;line-height:1.45}.hw li::marker{color:var(--gc,var(--red))}
 .fwc{display:grid;gap:6px;margin:4px 0 16px;text-align:left}.fwc div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:4px;background:var(--s2);font-weight:700;font-size:14px}
 .fwc div span:last-child{text-align:right}.fwc small{color:var(--dim);font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}.fwc .me{background:var(--red);color:#fff;font-size:15.5px}.fwc .me small{color:#ffd9d4}
 @media(max-width:600px){.fwc div{grid-template-columns:1fr;gap:2px;text-align:center}.fwc div span:last-child{text-align:center}}
@@ -277,6 +283,26 @@ const GAMES=[
  {k:'undercard',t:'Undercard',d:'Name a fighter who fits. Deep cuts score 50.',c:'var(--red)'},
  {k:'grid',t:'Cage Grid',d:'Fill a 3×3 grid of categories in nine guesses.',c:'var(--orange)'},
  {k:'corners',t:'Four Corners',d:'Sort 16 fighters into four hidden groups.',c:'var(--violet)'}];
+// how to play, shown by the "?" on each game tile
+const HOW={
+ iq:['Ten multiple-choice questions that get harder: Rookie, Contender, then Champion level.','Answer fast for more points. A run of right answers multiplies them, up to ×2.','Question 10 is the title round: double points.','Keys 1–4 answer on a keyboard.'],
+ six:['Guess the fighter\'s surname in six tries.','Green: right letter, right spot. Yellow: in the name, wrong spot. Grey: not in the name.','Hints unlock as you go: division after 2 guesses, country after 4, first initial after 5.'],
+ mystery:['Find the hidden fighter in 8 guesses. Type any fighter to compare.','Each guess is checked on country (yellow = same continent), division (yellow = one weight class away; the arrow points to the answer), birth year (yellow = within 2) and UFC title.'],
+ undercard:['Seven prompts like "Name a fighter from Russia", 25 seconds each.','Any fighter who fits counts, but deep cuts score more: big names 10, main-card names 25, prelim names 50.'],
+ grid:['Fill the 3×3 grid. Each square needs a fighter who fits both its row and its column.','Nine guesses, and each fighter can be used once.','Lesser-known answers score more.'],
+ corners:['16 fighters hide four groups of four: same country, division, gym, era, nickname style or title history.','Pick four and submit. "One away" means three of your four belong together.','Four mistakes and you\'re out.'],
+ faceoff:['Two cards. Answer "who is older?" or "which fight happened first?".','The gap gets smaller as your streak grows.','Streak mode ends on your first miss. 60-second mode costs 5 seconds per miss.'],
+ timeline:['Place famous fights in the right spot on a growing timeline.','Three lives, or one on hard.'],
+ names:['Match five nicknames to five fighters on each board.','60 seconds on the clock. A wrong match costs 3 seconds; clearing a board gives 3 back.'],
+ whowon:['A real fight: the event, the date and both names. Pick who won.','Play ten fights, or sudden death where one miss ends it.'],
+ h2h:['Two players, one phone. Take turns answering Fight IQ questions.','Five rounds, scored like a fight: 10-9 to the round winner, 10-8 if only one of you gets it right.']};
+const howBtn=(k,t)=>`<button type="button" class="how" data-how="${k}" aria-label="How to play ${esc(t)}">?</button>`;
+function showHow(k){const g=[...GAMES,...ARC].find(x=>x.k===k);if(!g||!HOW[k])return;let d=$('#howdlg');if(!d){d=document.createElement('dialog');d.id='howdlg';document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})}
+ d.style.setProperty('--gc',g.c);
+ d.innerHTML=`<div class="hw"><span class="eb">How to play</span><h2>${esc(g.t)}</h2><ul>${HOW[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row"><a class="btn" href="#${k}" data-close>Play ${esc(g.t)}</a><button type="button" class="btn g" data-close>Got it</button></div></div>`;
+ d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b){e.preventDefault();e.stopPropagation();showHow(b.dataset.how)}});
 const ALT={iq:['sudden','Sudden death'],six:['hard','Hard mode'],mystery:['hard','Hard mode'],undercard:['survival','Survival'],grid:['practice','Practice'],corners:['practice','Practice']};
 function dailyStatus(k){const s=store.get(k+':'+today());if(!s||!s.done)return '';return k==='iq'?`${s.score} pts`:k==='six'?(s.won?`Won in ${s.g.length}`:'Missed'):k==='mystery'?(s.won?`Found in ${s.g.length}`:'Missed'):k==='grid'?`${s.score} pts`:k==='corners'?(s.won?(s.mist?`Solved · ${s.mist} miss${s.mist===1?'':'es'}`:'Perfect'):'Missed'):`${s.a.reduce((t,x)=>t+x.pts,0)} pts`}
 const dailyStarted=k=>{const s=store.get(k+':'+today());return !!s&&!s.done};
@@ -302,7 +328,7 @@ const HOMECSS=`<style>
 .pt.main .pill{background:#14110c;color:var(--volt)}.pt.main:hover{box-shadow:6px 6px 0 var(--red);border-color:var(--volt)}
 .pill{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--cond);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-radius:2px;background:var(--gc);color:#14110c}
 .pill.miss{background:none;color:var(--dim);box-shadow:inset 0 0 0 2px var(--line)}.pill.done{background:none;color:#8fd9a8;box-shadow:inset 0 0 0 2px #3c6b4c}.pill.prog{background:none;color:var(--volt);box-shadow:inset 0 0 0 2px var(--volt)}
-.pt.main .pill.done,.pt.main .pill.miss,.pt.main .pill.prog{color:#14110c;box-shadow:inset 0 0 0 2px #14110c}
+.pt.main .pill.done,.pt.main .pill.miss,.pt.main .pill.prog{background:none;color:#14110c;box-shadow:inset 0 0 0 2px #14110c}
 .pt.isdone:not(.main){border-top-color:var(--line2)}.pt.isdone:not(.main) h3{color:var(--mut)}
 .ag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:30px}
 .at{position:relative;display:grid;gap:8px;align-content:start;padding:16px;border:2px solid var(--line);border-radius:3px;transition:transform var(--fast),box-shadow var(--fast),border-color var(--fast)}
@@ -331,14 +357,15 @@ function fwBanner(){if(!fwOn())return '';const s=store.get(iqKey('fightweek',tod
  return `<a class="fwb" href="#iq/fightweek"><span class="cd">${d>0?d:'🥊'}<small>${d>1?'days':d===1?'day':d===0?'tonight':'done'}</small></span><div><span class="eb">Fight Week · ${esc(FW.short)}</span>
  <h2>${esc(m.a)} vs. ${esc(m.b)}</h2><p>${s&&s.done?`<span class="done">✓ Today's card quiz: ${s.score} pts.</span> A new set tomorrow.`:'Ten questions on this week\'s card. A new set every day until fight night.'}</p></div><span class="btn">${s&&s.done?'See result':'Play'}</span></a>`}
 function vHome(){const done=GAMES.filter(g=>dailyStatus(g.k)).length,st=streak(),next=GAMES.find(g=>!dailyStatus(g.k)),left=GAMES.length-done;
- const head=done===0?'Prove you\'re <em>not a casual.</em>':left?`${left} bout${left===1?'':'s'} <em>left on the card.</em>`:'Card complete. <em>Not a casual.</em>';
- const sub=done===0?'Six puzzles, same for everyone. New card at midnight UTC.':left?'Finish the card to keep your streak.':'All six done. The arcade has no limits.';
+ const miss=GAMES.filter(g=>dailyStatus(g.k)==='Missed').length;
+ const head=done===0?'Prove you\'re <em>not a casual.</em>':left?`${left} bout${left===1?'':'s'} <em>left on the card.</em>`:miss===0?'Verdict: <em>not a casual.</em>':miss===1?'Verdict: <em>real fan. Just.</em>':'Verdict: <em>casual. For now.</em>';
+ const sub=done===0?'Six puzzles, same for everyone. New card at midnight UTC.':left?'Finish the card to keep your streak.':miss===0?'All six won. New card at midnight UTC.':'New card at midnight UTC. The arcade has no limits.';
  const champs=FX.filter(f=>f.cc).sort((a,b)=>(DIVS[a.d][2]>DIVS[b.d][2])-(DIVS[a.d][2]<DIVS[b.d][2])||DIVS[b.d][1]-DIVS[a.d][1]);
  const tick=champs.map(f=>`<span class="tk">${flag(f.c)}<b>${esc(f.n)}</b><span>${esc(DIVS[f.d][0])}</span></span>`).join('');
  const LAB=['Main event','Co-main','','','',''];
  const row=(g,i)=>{const s=dailyStatus(g.k),pr=!s&&dailyStarted(g.k);return `<article class="pt${i?'':' main'}${s?' isdone':''}" style="--gc:${g.c}"><span class="no">${String(i+1).padStart(2,'0')}${LAB[i]?` · <b>${LAB[i]}</b>`:''}</span>${EMB[g.k]}
   <h3>${g.t}</h3><p>${g.d}</p>
-  <div class="ft">${s?`<span class="pill ${s==='Missed'?'miss':'done'}">${s==='Missed'?'Missed':'✓ '+esc(s)}</span>`:pr?'<span class="pill prog">In progress</span>':'<span class="pill">Play</span>'}<a class="alt" href="#${g.k}/${ALT[g.k][0]}">${ALT[g.k][1]}</a></div>
+  <div class="ft">${s?`<span class="pill ${s==='Missed'?'miss':'done'}">${s==='Missed'?'Missed':'✓ '+esc(s)}</span>`:pr?'<span class="pill prog">In progress</span>':'<span class="pill">Play</span>'}<span class="row" style="gap:8px"><a class="alt" href="#${g.k}/${ALT[g.k][0]}">${ALT[g.k][1]}</a>${howBtn(g.k,g.t)}</span></div>
   <a class="go" href="#${g.k}" aria-label="${s?'See today\'s':'Play today\'s'} ${esc(g.t)}"></a></article>`};
  app.innerHTML=HOMECSS+`<section class="hero"><div><span class="eb">Daily card #${dayNo()} · ${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}</span><h1>${head}</h1><p>${sub}</p></div>
  <div class="board"><div><b>${done}<small>/${GAMES.length}</small></b><span>Done today</span></div><div><b>${st}</b><span>Day streak</span></div>${next?`<a class="btn" href="#${next.k}">${done?'Next':'Start'}: ${esc(next.t)}</a>`:'<a class="btn" href="#arcade">Arcade</a>'}</div></section>
@@ -937,7 +964,7 @@ const ARC=[
  {k:'whowon',t:'Who Won?',d:'Real fights, 2003 to 2026. Pick the winner.',c:'var(--red)'},
  {k:'h2h',t:'Head to Head',d:'Two players, one phone, scored 10-9.',c:'var(--violet)'}];
 const arcBest=k=>k==='h2h'?0:k==='names'?best('rn').b:best(k==='faceoff'?'fo:':k==='timeline'?'tl:':'ww:').b;
-const arcCards=()=>ARC.map(g=>{const b=arcBest(g.k);return `<a class="at" href="#${g.k}" style="--gc:${g.c}">${EMB[g.k]}<h3>${g.t}</h3><p>${g.d}</p><small>${g.k==='h2h'?'Pass and play':b?`Your best <b>${b}</b>`:'No score yet'}</small></a>`}).join('');
+const arcCards=()=>ARC.map(g=>{const b=arcBest(g.k);return `<article class="at" style="--gc:${g.c}">${howBtn(g.k,g.t)}${EMB[g.k]}<h3>${g.t}</h3><p>${g.d}</p><small>${g.k==='h2h'?'Pass and play':b?`Your best <b>${b}</b>`:'No score yet'}</small><a class="go" href="#${g.k}" aria-label="Play ${esc(g.t)}"></a></article>`}).join('');
 function vArcade(){app.innerHTML=HOMECSS+`<a class="back" href="#home">← Today</a><div class="gh"><h1>Arcade</h1><p class="mut">No daily limit. Chase your best score.</p></div><div class="ag" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));display:grid">${arcCards()}</div>
  <a class="ck" href="#cagekings"><div><h2>Cage Kings</h2><p>Our own 2D MMA fighting game: three rounds, strike, shoot and submit.</p></div><span class="btn">Fight</span></a>`}
 // =================== CAGE KINGS ===================
