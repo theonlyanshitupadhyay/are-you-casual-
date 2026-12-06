@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are You Casual? Daily MMA games for real fight fans</title>
+<meta name="description" content="Are You Casual? Prove it with daily MMA games: Fight IQ, Six Rounds, Mystery Fighter, Undercard, Cage Grid and Four Corners, plus an arcade (Face-Off, Timeline, Ring Names, Who Won?, Head to Head) and the Cage Kings fighting game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fight-night arcade: loud, quick, a little cocky
+   IDEA: every game is a bout: a bell, a clock, a crowd that reacts
+   COLOUR and TYPE: near-black arena, corner red and blue glows, volt accent; Anton for display, Inter for UI
+   LAYOUT: sticky top bar, hub of game cards, one centred arena panel per game */
+:root{color-scheme:dark;
+ /* neutrals, one job per step: 1 page, 2 panel, 3 raised, 4 hover/pressed, 6 border, 7 strong border, 11 secondary text, 12 text */
+ --bg:#0c0d10;--s1:#131419;--s2:#1a1b21;--s3:#23242b;--s4:#2b2c34;--line:#2d2e37;--line2:#3d3e49;--dim:#8b8994;--mut:#b3b1ba;--ink:#f3f2ee;
+ /* accents: corner red and blue for identity, volt for the one primary action per screen */
+ --red:#f24a4d;--blue:#4a80f5;--volt:#d4ff3a;--orange:#f08a3e;--violet:#a777f5;--teal:#35c2c9;
+ --ease:cubic-bezier(.2,.8,.2,1);--fast:.16s;
+ --g:#33b872;--y:#e3b341;--b:#34353e;--disp:Anton,Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:15.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background:radial-gradient(900px 420px at 0% -10%,rgba(242,74,77,.10),transparent 60%),radial-gradient(900px 460px at 100% -6%,rgba(74,128,245,.10),transparent 60%),var(--bg)}
+#app>*{animation:enter .24s var(--ease) both}@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+.btn,.chip,.icon,a,button{transition-timing-function:var(--ease)}
+h1,h2,h3,.dsp{font-family:var(--disp);font-weight:400;letter-spacing:.01em;line-height:1.04;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.top{position:sticky;top:0;z-index:30;background:rgba(9,9,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px max(2.5vw,12px)}
+.logo{font-family:var(--disp);font-size:25px;white-space:nowrap;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--red) 50%,var(--blue) 50%);display:inline-block;transform:skew(-8deg)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:10px;font-weight:600;color:var(--mut);font-size:14.5px}
+.tabs a.on{color:var(--ink);background:var(--s2)}.tabs a:hover{color:var(--ink)}.tabs a svg{display:none}
+@media(max-width:600px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-around;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(12,13,16,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+ .tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:54px;font-size:11.5px;border-radius:12px}.tabs a svg{display:block}.tabs a.on{background:transparent;color:var(--volt)}
+ .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0c0d10}.top .in{justify-content:space-between}body{padding-bottom:76px}.toast{bottom:92px}}
+.stk{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font:400 19px/1 var(--disp);letter-spacing:.02em}.stk small{font:700 11px Inter;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--dim);margin-bottom:6px}.back:hover{color:var(--ink)}
+@media(max-width:560px){.stk small{display:none}.logo{font-size:21px}.logo i{width:20px;height:20px}}
+@media(max-width:380px){.logo{font-size:18px;gap:6px}.logo i{width:17px;height:17px}}
+.icon{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:18px}
+.wrap{max-width:1180px;margin:auto;padding:20px max(2.5vw,12px) 56px}
+.col{max-width:740px;margin:auto}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.sm{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--volt);color:#111;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform var(--fast),background var(--fast),box-shadow var(--fast)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.g{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.g:hover{background:var(--s3)}
+.btn.big{min-height:60px;padding:0 38px;font:400 22px/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 34px -10px rgba(212,255,58,.6)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--s3);color:var(--mut);white-space:nowrap}
+.chip.v{background:rgba(212,255,58,.14);color:var(--volt)}.chip.r{background:rgba(255,59,59,.16);color:#ff8f8f}.chip.bl{background:rgba(61,123,255,.18);color:#a9c4ff}
+.flg{display:inline-block;width:20px;height:auto;border-radius:3px;vertical-align:-3px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;font-weight:700;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* arena panel with corner-coloured edge */
+.arena{position:relative;background:linear-gradient(180deg,#18171d,#111114);border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+.arena::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,59,59,.6),rgba(255,255,255,.06) 30%,rgba(255,255,255,.06) 70%,rgba(61,123,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.intro{display:grid;gap:14px;justify-items:center;text-align:center;padding:clamp(28px,5vw,48px) 20px}
+.intro h2{font-size:clamp(38px,6vw,64px);text-transform:uppercase}.intro p{margin:0;max-width:50ch;color:var(--mut);font-size:16.5px}
+/* game header + mode tabs */
+.gh{margin:4px 0 12px}.gh h1{font-size:clamp(36px,5.4vw,58px);text-transform:uppercase}.gh p{margin:4px 0 0;max-width:60ch}
+.seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+.seg::-webkit-scrollbar{display:none}.seg a{flex:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mut)}.seg a.on{background:var(--ink);color:#111}.seg a:not(.on):hover{color:var(--ink)}
+/* search box */
+.ac{position:relative}
+.inp{width:100%;background:#0c0c0f;border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:17px}
+.inp:focus{border-color:var(--volt);outline:none;box-shadow:0 0 0 3px rgba(212,255,58,.15)}
+.acl{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--s2);border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:20;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.aci{display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;border:0;background:none;text-align:left;cursor:pointer;font-weight:600}
+.aci small{margin-left:auto;color:var(--dim);font-weight:500;font-style:italic}.aci.on,.aci:hover{background:var(--s3)}
+/* timers */
+.tbar{height:10px;border-radius:99px;background:var(--s3);overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--volt),#9cff3a);border-radius:inherit;transition:width .1s linear}
+.tbar.low i{background:linear-gradient(90deg,#ff7a18,var(--red))}.tbar.low{animation:hb .5s infinite}
+@keyframes hb{50%{transform:scaleY(1.7)}}
+.clock{font:400 30px/1 var(--disp)}.clock.low{color:var(--red);animation:pulse .5s infinite}
+/* results */
+.res{display:grid;gap:14px;justify-items:center;text-align:center}
+.res .big{font:400 clamp(60px,10vw,96px)/1 var(--disp);color:var(--volt);text-shadow:0 0 40px rgba(212,255,58,.35)}
+.res .big.name{font-size:clamp(34px,6vw,54px);color:var(--ink);text-shadow:none}
+.share{white-space:pre-wrap;background:#0c0c0f;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:14px/1.5 ui-monospace,Consolas,monospace;text-align:left;margin:0}
+.res .nx{width:100%;max-width:420px;min-height:52px;background:var(--volt)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.stats div{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:grid}.stats b{font:400 24px/1.1 var(--disp)}.stats span{font-size:12px;color:var(--dim)}
+/* effects */
+.cdown{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,5,7,.84);backdrop-filter:blur(5px)}
+.cdown b{font:400 min(36vw,250px)/1 var(--disp);animation:cd .65s ease-out both}.cdown b.go{color:var(--volt);font-size:min(22vw,170px);text-shadow:0 0 60px rgba(212,255,58,.6)}
+@keyframes cd{0%{transform:scale(2.3);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.88);opacity:.15}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:70;animation:fl .55s ease-out forwards}.flash.ok{background:radial-gradient(circle at 50% 55%,rgba(47,191,113,.38),transparent 62%)}.flash.no{background:radial-gradient(circle at 50% 55%,rgba(255,59,59,.42),transparent 62%)}.flash.win{background:radial-gradient(circle at 50% 50%,rgba(212,255,58,.35),transparent 65%)}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+.float{position:absolute;z-index:75;font:400 32px/1 var(--disp);pointer-events:none;animation:fu 1s ease-out forwards;text-shadow:0 4px 22px rgba(0,0,0,.7);white-space:nowrap}
+@keyframes fu{from{opacity:1;transform:translate(-50%,-30%) scale(.8)}to{opacity:0;transform:translate(-50%,-170%) scale(1.15)}}
+.shake{animation:sh .42s}@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .4s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}@keyframes pop{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+.stamp{display:inline-block;animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes stamp{from{transform:scale(2.6) rotate(-10deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
+@keyframes pulse{50%{opacity:.55}}
+.combo{font:400 17px/1 var(--disp);letter-spacing:.04em;padding:6px 11px;border-radius:999px;background:linear-gradient(90deg,#ff7a18,var(--red));color:#fff;box-shadow:0 0 22px rgba(255,90,40,.5)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}.vs>b{align-self:center;font:400 28px/1 var(--disp);color:var(--dim)}
+.vc{position:relative;display:grid;gap:6px;justify-items:center;align-content:center;text-align:center;min-height:190px;padding:18px 12px;border-radius:18px;border:1px solid var(--line);cursor:pointer;font-weight:600;transition:transform .12s,box-shadow .15s}
+.vc.rc{background:linear-gradient(180deg,rgba(255,59,59,.2),rgba(255,59,59,.03)),var(--s1)}.vc.bc{background:linear-gradient(180deg,rgba(61,123,255,.22),rgba(61,123,255,.03)),var(--s1)}
+.vc:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 14px 34px -14px rgba(0,0,0,.8)}.vc:disabled{cursor:default}
+.vc.ok{box-shadow:0 0 0 3px var(--g),0 0 30px rgba(47,191,113,.4)}.vc.no{box-shadow:0 0 0 3px var(--red);opacity:.8}
+.fc-n{font-size:18px;line-height:1.2}.fc-s{font-size:12.5px;color:var(--mut)}.fc-v{font:400 26px/1 var(--disp);color:var(--volt)}.vc kbd{position:absolute;top:8px;left:12px;font:700 12px Inter;color:var(--dim)}
+@media(max-width:560px){.vc{min-height:160px;padding:14px 8px}.fc-n{font-size:15px}.vs{gap:6px}.vs>b{font-size:18px}.vc kbd{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.foot{border-top:1px solid var(--line);color:var(--dim);font-size:13px}.foot .in{max-width:1180px;margin:auto;padding:20px max(2.5vw,12px) 40px}.foot p{margin:4px 0;max-width:100ch}
+.logo em{font-style:normal;color:var(--volt)}
+.fwc{display:grid;gap:6px;margin:4px 0 16px;text-align:left}.fwc div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--s2);font-weight:700;font-size:14px}
+.fwc div span:last-child{text-align:right}.fwc small{color:var(--dim);font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}.fwc .me{background:linear-gradient(90deg,rgba(242,74,77,.25),rgba(74,128,245,.25));font-size:15.5px}
+@media(max-width:600px){.fwc div{grid-template-columns:1fr;gap:2px;text-align:center}.fwc div span:last-child{text-align:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="#home"><i></i><span>ARE YOU CASUAL<em>?</em></span></a><nav class="tabs" id="tabs" aria-label="Sections"></nav><a class="stk" id="stk" href="#home" title="Day streak"></a><button class="icon" id="mute" aria-label="Sound on or off"></button></div></header>
+<main class="wrap" id="app"></main>
+<footer class="foot"><div class="in"><p><b style="color:var(--ink)">Are You Casual?</b> is an independent fan site, not affiliated with the UFC or any promotion or athlete. Fighter facts and 2026 results checked as of 6 December 2026: tell us if one is wrong.</p><p>Daily puzzles change at midnight UTC. Scores and streaks are saved in this browser only.</p><p>© 2026 Are You Casual?. All rights reserved. The games, questions and design may not be copied or republished without permission.</p></div></footer>
+
+<script src="data.js"></script>
+<script src="data/updates.js"></script>
+<script src="data/fightweek.js"></script>
+<script src="data/bios.js"></script>
+<script>
+{
+// =================== helpers ===================
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('mwg_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mwg_'+k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>String(s||'').replace(/ł/g,'l').replace(/Ł/g,'L').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const flag=(c,w)=>COUNTRIES[c]?`<img class="flg" src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="${esc(COUNTRIES[c][0])}" title="${esc(COUNTRIES[c][0])}"${w?` style="width:${w}px"`:''}>`:'';
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+// =================== agent data (data/updates.js, data/fightweek.js) ===================
+// Both files are optional. Anything malformed is skipped, so a bad agent run can't break the site.
+const okQ=x=>x&&[1,2,3].includes(x.lv)&&typeof x.q==='string'&&x.q.length>8&&typeof x.a==='string'&&Array.isArray(x.w)&&x.w.length===3&&new Set([x.a,...x.w].map(norm)).size===4;
+const UP=window.UPDATES&&typeof window.UPDATES==='object'?window.UPDATES:null;
+const FW=(()=>{const w=window.FIGHTWEEK;if(!w||!Array.isArray(w.fights)||!w.fights.length||!/^\d{4}-\d{2}-\d{2}$/.test(w.date||''))return null;
+ const fights=w.fights.filter(f=>f&&f.a&&f.b&&(DIVS[f.div]||f.div==='CW'));if(!fights.length)return null;return {...w,fights,short:w.short||w.event}})();
+(()=>{const have=new Set(FIGHTERS.flatMap(f=>[f.n,...(f.al||[])].map(norm)));
+ const ok=f=>f&&typeof f.n==='string'&&COUNTRIES[f.c]&&DIVS[f.d]&&Number.isInteger(f.b)&&f.b>1955&&f.b<2008;
+ for(const f of [...(UP&&UP.fighters||[]),...(FW&&FW.fighters||[])])if(ok(f)&&!have.has(norm(f.n))){have.add(norm(f.n));
+  FIGHTERS.push({n:f.n,c:f.c,d:f.d,b:f.b,ch:f.ch?1:0,f:[1,2,3].includes(f.f)?f.f:1,...(f.nk?{nk:String(f.nk)}:{}),...(Array.isArray(f.al)?{al:f.al.map(String)}:{}),...(TEAMS[f.tm]?{tm:f.tm}:{})})}
+ // title changes since data.js was written
+ if(UP&&UP.champions)for(const [d,n] of Object.entries(UP.champions)){const nf=DIVS[d]&&FIGHTERS.find(f=>norm(f.n)===norm(n));if(!nf)continue;
+  for(const f of FIGHTERS)if(f.cc&&f.d===d&&f!==nf)f.cc=0;nf.cc=1;nf.ch=1;nf.d=d}})();
+const FX=FIGHTERS.map(f=>{const id=norm(f.n).replace(/ /g,'-');let w=f.w===0?'':(f.w||norm(f.n.split(' ').slice(-1)[0]).replace(/ /g,'').toUpperCase());if(w.length<4||w.length>8)w='';
+ return {...f,id,w,keys:[f.n,...(f.al||[]),f.nk||''].filter(Boolean).map(norm)}});
+const byId=Object.fromEntries(FX.map(f=>[f.id,f]));
+FX.forEach(f=>f.words=[...new Set(f.keys.join(' ').split(' ').filter(Boolean))]);
+const findF=n=>{const k=norm(n);return FX.find(f=>f.keys.includes(k))};
+// fighter backstories from the fighter-bio agent (data/bios.js). Each fact gives a "who" and a "what" question;
+// wrong options only come from fighters with a known, different fact of the same kind.
+const BIO=(()=>{const b=window.BIOS,K=['job','origin','journey','sport','life'];if(!b||!Array.isArray(b.facts))return [];
+ const out=b.facts.filter(x=>x&&K.includes(x.k)&&typeof x.clue==='string'&&x.clue.length>8&&typeof x.ask==='string'&&typeof x.a==='string'&&x.a.length>1).map(x=>({k:x.k,clue:x.clue.trim(),ask:x.ask.trim(),a:x.a.trim(),F:findF(x.n)})).filter(x=>x.F);
+ // a fighter with several facts of one kind (two jobs) is never a wrong option for that kind
+ for(const x of out)x.has=new Set(out.filter(y=>y.F===x.F&&y.k===x.k).map(y=>norm(y.a)));return out})();
+function bioQ(r,lv,x,mode){const g=DIVS[x.F.d][2],same=shuf(BIO.filter(y=>y.k===x.k&&y.F!==x.F&&!y.has.has(norm(x.a))&&!x.has.has(norm(y.a))),r);
+ if(mode==='who'){const w=[...new Set(same.filter(y=>DIVS[y.F.d][2]===g).map(y=>y.F.n))];if(w.length<3)return null;return {lv,q:`Which of these fighters ${x.clue}?`,a:x.F.n,w:w.slice(0,3),bio:1}}
+ const w=[...new Set(same.map(y=>y.a))].filter(a=>norm(a)!==norm(x.a));if(w.length<3)return null;return {lv,q:x.ask,a:x.a,w:w.slice(0,3),bio:1}}
+const lev=(a,b)=>{if(a===b)return 0;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const MEN=['FLY','BW','FW','LW','WW','MW','LHW','HW'],WOMEN=['WSW','WFLY','WBW','WFW'];
+const SHORT={FLY:'Fly',BW:'Bantam',FW:'Feather',LW:'Light',WW:'Welter',MW:'Middle',LHW:'Light heavy',HW:'Heavy',WSW:'W. Straw',WFLY:'W. Fly',WBW:'W. Bantam',WFW:'W. Feather'};
+// daily seeds: the same puzzle for everyone on the same UTC day
+const LAUNCH=Date.UTC(2026,11,6);
+const dayStr=(back=0)=>new Date(Date.now()-back*864e5).toISOString().slice(0,10);
+const today=()=>dayStr(0);
+const dayNo=()=>Math.floor((Date.now()-LAUNCH)/864e5)+1;
+const hsh=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
+const rng=seed=>{let a=hsh(String(seed));return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(arr,r)=>arr[Math.floor(r()*arr.length)];
+// streak: consecutive UTC days with at least one daily finished
+function markPlayed(){const d=store.get('days',[]);if(!d.includes(today())){d.push(today());store.set('days',d.slice(-400))}}
+function streak(){const d=new Set(store.get('days',[]));let n=0,i=d.has(today())?0:1;while(d.has(dayStr(i))){n++;i++}return n}
+// questions this browser has already shown, so the open-ended modes stop repeating themselves
+const SEEN=new Set(store.get('seenq',[]));
+const seeQ=q=>{const h=hsh(q);if(SEEN.has(h))return;SEEN.add(h);const a=[...SEEN];store.set('seenq',a.slice(-1500));if(a.length>1500)SEEN.delete(a[0])};
+const fresh=(arr,r)=>{const s=shuf(arr,r);return [...s.filter(x=>!SEEN.has(hsh(x.q))),...s.filter(x=>SEEN.has(hsh(x.q)))]};
+const best=(k,v)=>{const b=store.get('best:'+k,0);if(v!=null&&v>b){store.set('best:'+k,v);return {b:v,nw:true}}return {b,nw:false}};
+
+// timers: T = game clock, QT = per-question clock, TO = pending timeouts. All cleared on navigation.
+let T=null,QT=null,TO=[];
+const clearQ=()=>{if(QT){clearInterval(QT);QT=null}};
+const stopT=()=>{if(T){clearInterval(T);T=null}clearQ();TO.forEach(clearTimeout);TO=[];const o=$('#cdown');if(o)o.remove()};
+const later=(fn,ms)=>TO.push(setTimeout(fn,ms));
+
+// =================== sound (synthesised, no files) ===================
+const SFX=(()=>{let ctx=null;const on=()=>!store.get('mute',false);
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ const tone=(f,d=.15,type='sine',v=.15,f2=0,delay=0)=>{if(!on())return;const c=ac();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)};
+ return {ok:()=>{tone(660,.12,'triangle',.2);tone(990,.2,'triangle',.2,0,.08)},no:()=>tone(170,.38,'sawtooth',.13,70),tick:()=>tone(1250,.04,'square',.05),
+  beep:()=>tone(520,.14,'square',.09),key:()=>tone(330,.03,'square',.03),flip:(i)=>tone(420+i*40,.06,'triangle',.06,0,i*.12),
+  bell:()=>[880,1320,1760,2640].forEach((f,i)=>tone(f,1.3-i*.22,'sine',.14/(i+1))),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.28,'triangle',.16,0,i*.09))}})();
+const muteBtn=$('#mute');const drawMute=()=>{muteBtn.textContent=store.get('mute',false)?'🔇':'🔊'};drawMute();
+muteBtn.onclick=()=>{store.set('mute',!store.get('mute',false));drawMute();SFX.beep()};
+
+// =================== effects ===================
+function flash(k){const d=document.createElement('div');d.className='flash '+k;document.body.appendChild(d);setTimeout(()=>d.remove(),600)}
+function floatTxt(el,txt,color){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='float';d.textContent=txt;d.style.cssText=`left:${r.left+r.width/2+scrollX}px;top:${r.top+scrollY}px;color:${color||'var(--volt)'}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1050)}
+function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function countUp(el,to){if(!el)return;const t0=performance.now(),d=900;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function countdown(cb){const o=document.createElement('div');o.id='cdown';o.className='cdown';document.body.appendChild(o);
+ ['3','2','1','FIGHT!'].forEach((s,i)=>later(()=>{o.innerHTML=`<b class="${i===3?'go':''}">${s}</b>`;i===3?SFX.bell():SFX.beep()},i*620));later(()=>{o.remove();cb()},4*620+200)}
+function copyShare(text){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Result copied: paste it anywhere'),()=>toast('Copy blocked: select the text and copy it'));else toast('Select the text and copy it')}
+function nextDaily(){if(!DAILYK.includes(cur))return '';const n=GAMES.find(g=>g.k!==cur&&!dailyStatus(g.k));
+ return n?`<a class="btn nx" href="#${n.k}" style="--gc:${n.c}">Next daily: ${esc(n.t)} →</a>`:'<a class="btn nx" href="#home">All six done ✓ Back to Today</a>'}
+function resultBox(o){return `<div class="arena res pop"><span class="chip v">${esc(o.tag)}</span>${o.pre||''}<div class="big${o.name?' name':''}" id="bignum">${o.big}</div>${o.lines||''}${o.share?`<pre class="share">${esc(o.share)}</pre>`:''}<div class="row" style="justify-content:center">${o.share?`<button class="btn${DAILYK.includes(cur)?' g':''}" id="sharebtn">Copy result</button>`:''}${o.again||''}</div>${nextDaily()}</div>`}
+function bindResult(o){const b=$('#sharebtn');if(b)b.onclick=()=>copyShare(o.share);if(o.count!=null)countUp($('#bignum'),o.count);const ag=$('#again');if(ag&&o.onAgain)ag.onclick=e=>{e.preventDefault();o.onAgain()}}
+
+// Fight Week runs for the 7 days before the event, fight day, and the day after (UTC)
+const fwOn=()=>{if(!FW)return false;const d=(Date.parse(FW.date+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5;return d>=-1&&d<=7};
+// =================== modes + routing ===================
+const MODES={
+ iq:[['','Daily'],...(fwOn()?[['fightweek','Fight Week']]:[]),['practice','Practice'],['sudden','Sudden death'],['blitz','Blitz 60'],['2026','2026 season']],
+ six:[['','Daily'],['practice','Practice'],['hard','Hard']],
+ mystery:[['','Daily'],['practice','Practice'],['hard','Hard']],
+ undercard:[['','Daily'],['practice','Practice'],['survival','Survival']],
+ grid:[['','Daily'],['practice','Practice']],
+ corners:[['','Daily'],['practice','Practice']],
+ faceoff:[['','Streak'],['timed','60 seconds']],
+ timeline:[['','Classic'],['hard','Hard']],
+ whowon:[['','Ten fights'],['sudden','Sudden death']],
+ names:[['','60 seconds']]};
+function gHead(key,title,sub,mode){return `<a class="back" href="#${ARCK.includes(key)?'arcade':'home'}">← ${ARCK.includes(key)?'Arcade':'All games'}</a><div class="gh"><h1>${title}</h1><p class="mut">${sub}</p></div>${MODES[key].length>1?`<nav class="seg" aria-label="Modes">${MODES[key].map(([m,l])=>`<a href="#${key}${m?'/'+m:''}" class="${m===mode?'on':''}">${l}</a>`).join('')}</nav>`:''}`}
+const TABS=[['home','Today','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['arcade','Arcade','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>'],
+ ['cagekings','Cage Kings','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10a5 5 0 0 1 10 0v1h1.5a2.5 2.5 0 0 1 0 5H16v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 14h10"/></svg>']];
+const DAILYK=['iq','six','mystery','undercard','grid','corners'];
+const ARCK=['faceoff','timeline','names','whowon','h2h'];
+$('#tabs').innerHTML=TABS.map(([k,l,ic])=>`<a href="#${k}" data-v="${k}">${ic}<span>${l}</span></a>`).join('');
+let cur='home';
+function route(){stopT();cur=(location.hash||'#home').slice(1)||'home';let [base,mode='']=cur.split('/');if(MODES[base]&&!MODES[base].some(m=>m[0]===mode))mode='';
+ for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.v===base||(a.dataset.v==='arcade'&&ARCK.includes(base))||(a.dataset.v==='home'&&DAILYK.includes(base)));
+ const st=streak();$('#stk').innerHTML=`🔥 ${st} <small>day${st===1?'':'s'}</small>`;
+ ({home:vHome,iq:()=>vIQ(mode),six:()=>vSix(mode),mystery:()=>vMys(mode),undercard:()=>vUC(mode),grid:()=>vGrid(mode),corners:()=>vCorners(mode),faceoff:()=>vFace(mode),timeline:()=>vTimeline(mode),names:vNames,whowon:()=>vWho(mode),h2h:vH2H,arcade:vArcade,cagekings:vCK}[base]||vHome)();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{const a=$('#tabs a.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+
+// fighter search box with suggestions
+function acHTML(id,ph){return `<div class="ac"><input id="${id}" class="inp" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false" aria-autocomplete="list"><div class="acl" id="${id}-l" role="listbox" style="display:none"></div></div>`}
+function acBind(id,onPick,opt={}){const inp=$('#'+id),list=$('#'+id+'-l');if(!inp)return;let items=[],sel=0;
+ const draw=()=>{list.innerHTML=items.map((f,i)=>`<button type="button" class="aci${i===sel?' on':''}" data-i="${i}" tabindex="-1">${flag(f.c)}<span>${esc(f.n)}</span>${f.nk?`<small>${esc(f.nk)}</small>`:''}</button>`).join('');list.style.display=items.length?'':'none';
+  for(const b of list.querySelectorAll('.aci'))b.onpointerdown=e=>{e.preventDefault();go(items[+b.dataset.i])}};
+ const go=f=>{inp.value='';items=[];draw();onPick(f)};
+ inp.oninput=()=>{const q=norm(inp.value);sel=0;if(q.length<2){items=[];draw();return}const ok=f=>!opt.skip||!opt.skip(f);
+  items=FX.filter(f=>ok(f)&&f.keys.some(k=>k.includes(q))).sort((a,b)=>(b.keys.some(k=>k.startsWith(q))-a.keys.some(k=>k.startsWith(q)))||b.f-a.f);
+  // typo tolerance: every typed word must be close to the start of one of the fighter's words
+  if(items.length<6&&q.length>=3){const toks=q.split(' ').filter(Boolean),have=new Set(items);
+   const sc=f=>{let t=0;for(const w of toks){let m=9;for(const x of f.words){m=Math.min(m,x.startsWith(w)?0:lev(w,x.slice(0,w.length)),lev(w,x));if(!m)break}if(m>(w.length>=7?2:w.length>=4?1:0))return -1;t+=m}return t};
+   items=items.concat(FX.filter(f=>ok(f)&&!have.has(f)).map(f=>[f,sc(f)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]||b[0].f-a[0].f).map(x=>x[0]))}
+  items=items.slice(0,6);draw()};
+ inp.onkeydown=e=>{if(e.key==='ArrowDown'&&items.length){e.preventDefault();sel=(sel+1)%items.length;draw()}else if(e.key==='ArrowUp'&&items.length){e.preventDefault();sel=(sel+items.length-1)%items.length;draw()}
+  else if(e.key==='Enter'){e.preventDefault();if(items[sel])go(items[sel]);else if(inp.value.trim()&&opt.miss)opt.miss(inp.value.trim())}else if(e.key==='Escape'){items=[];draw()}};
+ inp.focus();return inp}
+function introHTML(o){return `<div class="arena intro pop"><span class="chip ${o.chip||'v'}">${esc(o.tag)}</span><h2>${o.title}</h2><p>${o.rules}</p>${o.extra||''}${o.best?`<div class="stats">${o.best}</div>`:''}<button class="btn big" id="go">${o.cta||'Start'}</button></div>`}
+
+// =================== HOME ===================
+const EMB={
+ iq:`<svg viewBox="0 0 64 64"><path d="M22 4h20l18 18v20L42 60H22L4 42V22z" fill="none" stroke="currentColor" stroke-width="4"/><text x="32" y="44" text-anchor="middle" font-family="Anton,Impact" font-size="32" fill="currentColor">?</text></svg>`,
+ six:`<svg viewBox="0 0 64 64">${[0,1,2].map(i=>`<rect x="${4+i*20}" y="10" width="16" height="18" rx="3" fill="${['#2fbf71','#e8b93a','currentColor'][i]}"/>`).join('')}${[0,1,2].map(i=>`<rect x="${4+i*20}" y="34" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>`).join('')}</svg>`,
+ mystery:`<svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="13" fill="currentColor"/><path d="M8 60c2-14 12-20 24-20s22 6 24 20z" fill="currentColor"/><text x="32" y="29" text-anchor="middle" font-family="Anton,Impact" font-size="20" fill="#111">?</text></svg>`,
+ undercard:`<svg viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="9" rx="3" fill="#ff3b3b"/><rect x="12" y="22" width="40" height="9" rx="3" fill="#e8b93a"/><rect x="18" y="36" width="28" height="9" rx="3" fill="#2fbf71"/><rect x="24" y="50" width="16" height="9" rx="3" fill="currentColor"/></svg>`,
+ grid:`<svg viewBox="0 0 64 64">${[0,1,2].map(r=>[0,1,2].map(c=>{const k=r*3+c,fl=[0,4,8].includes(k)?'currentColor':k===2?'#2fbf71':k===6?'#e8b93a':'none';return `<rect x="${3+c*21}" y="${3+r*21}" width="16" height="16" rx="3" fill="${fl}" stroke="currentColor" stroke-width="2.5"/>`}).join('')).join('')}</svg>`,
+ corners:`<svg viewBox="0 0 64 64">${['#e8b93a','#2fbf71','#3d7bff','#b45cff'].map((c,i)=>`<rect x="${4+(i%2)*31}" y="${4+Math.floor(i/2)*31}" width="25" height="25" rx="5" fill="${c}"/>`).join('')}</svg>`,
+ faceoff:`<svg viewBox="0 0 64 64"><circle cx="17" cy="22" r="10" fill="#ff3b3b"/><circle cx="47" cy="22" r="10" fill="#3d7bff"/><path d="M3 58c1-13 7-20 14-20s13 7 14 20z" fill="#ff3b3b"/><path d="M33 58c1-13 7-20 14-20s13 7 14 20z" fill="#3d7bff"/></svg>`,
+ timeline:`<svg viewBox="0 0 64 64"><path d="M6 32h52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${[10,25,40,55].map((x,i)=>`<circle cx="${x}" cy="32" r="${i===2?8:5}" fill="${i===2?'#d4ff3a':'currentColor'}"/>`).join('')}<path d="M40 14v8M40 42v8" stroke="#d4ff3a" stroke-width="3"/></svg>`,
+ names:`<svg viewBox="0 0 64 64"><rect x="4" y="14" width="40" height="22" rx="5" fill="currentColor"/><text x="24" y="31" text-anchor="middle" font-family="Anton,Impact" font-size="15" fill="#111">"THE"</text><rect x="20" y="40" width="40" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="3"/></svg>`,
+ whowon:`<svg viewBox="0 0 64 64"><rect x="3" y="24" width="58" height="18" rx="6" fill="currentColor"/><circle cx="32" cy="33" r="15" fill="#e0b84a" stroke="#111" stroke-width="3"/><path d="M32 24l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#111"/></svg>`,
+ h2h:`<svg viewBox="0 0 64 64"><rect x="2" y="12" width="28" height="40" rx="7" fill="#ff3b3b"/><rect x="34" y="12" width="28" height="40" rx="7" fill="#3d7bff"/><circle cx="32" cy="32" r="12" fill="#111"/><text x="32" y="38" text-anchor="middle" font-family="Anton,Impact" font-size="15" fill="#d4ff3a">VS</text></svg>`};
+const GAMES=[
+ {k:'iq',t:'Fight IQ',d:'Ten questions, harder each round. Streaks multiply your points.',c:'var(--volt)'},
+ {k:'six',t:'Six Rounds',d:'Guess the fighter\'s surname in six tries.',c:'var(--g)'},
+ {k:'mystery',t:'Mystery Fighter',d:'Close in using country, division, age and titles.',c:'var(--blue)'},
+ {k:'undercard',t:'Undercard',d:'Name a fighter who fits. Deep cuts score 50.',c:'var(--red)'},
+ {k:'grid',t:'Cage Grid',d:'Fill a 3×3 grid of categories in nine guesses.',c:'var(--orange)'},
+ {k:'corners',t:'Four Corners',d:'Sort 16 fighters into four hidden groups.',c:'var(--violet)'}];
+const ALT={iq:['sudden','Sudden death'],six:['hard','Hard mode'],mystery:['hard','Hard mode'],undercard:['survival','Survival'],grid:['practice','Practice'],corners:['practice','Practice']};
+function dailyStatus(k){const s=store.get(k+':'+today());if(!s||!s.done)return '';return k==='iq'?`${s.score} pts`:k==='six'?(s.won?`Won in ${s.g.length}`:'Missed'):k==='mystery'?(s.won?`Found in ${s.g.length}`:'Missed'):k==='grid'?`${s.score} pts`:k==='corners'?(s.won?(s.mist?`Solved · ${s.mist} miss${s.mist===1?'':'es'}`:'Perfect'):'Missed'):`${s.a.reduce((t,x)=>t+x.pts,0)} pts`}
+const dailyStarted=k=>{const s=store.get(k+':'+today());return !!s&&!s.done};
+const HOMECSS=`<style>
+.today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:18px 22px;margin-bottom:18px;border-radius:20px;border:1px solid var(--line);
+ background:radial-gradient(600px 200px at 0% 0%,rgba(242,74,77,.16),transparent 70%),radial-gradient(600px 220px at 100% 100%,rgba(74,128,245,.16),transparent 70%),var(--s1)}
+.today .eb{font-size:12.5px;font-weight:800;color:var(--volt);text-transform:uppercase;letter-spacing:.08em}
+.today h1{font-size:clamp(30px,4vw,44px);text-transform:uppercase;margin:4px 0 2px}.today p{margin:0;color:var(--mut);font-size:14.5px}
+.tr8{display:flex;align-items:center;gap:16px}.ring{position:relative;width:72px;height:72px;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px/1 var(--disp)}
+.ring circle{fill:none;stroke-width:7}.ring .bgc{stroke:var(--s4)}.ring .fg{stroke:var(--volt);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.mini{display:grid;gap:2px;font-size:12.5px;color:var(--dim);font-weight:700}.mini b{color:var(--ink);font:400 20px/1 var(--disp);letter-spacing:.02em}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}.sh h2{font-size:22px;text-transform:uppercase;letter-spacing:.03em}.sh a,.sh span{font-size:13.5px;font-weight:700;color:var(--dim)}.sh a:hover{color:var(--ink)}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.dt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--s1);min-height:150px;
+ transition:transform var(--fast),border-color var(--fast),background var(--fast),box-shadow var(--fast)}
+.dt:hover{transform:translateY(-2px);border-color:var(--gc);background:var(--s2);box-shadow:0 14px 34px -22px var(--gc)}.dt:active{transform:scale(.985)}
+.dt svg{grid-row:1/3;width:44px;height:44px;color:var(--gc)}.dt h3{font:400 24px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0;align-self:center}
+.dt p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.4}.dt .ft{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.dt .go{position:absolute;inset:0;border-radius:inherit;z-index:1}.dt .alt{position:relative;z-index:2;font-size:12.5px;font-weight:700;color:var(--dim);padding:6px 2px}.dt .alt:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--gc);color:#111}
+.pill.miss{background:var(--s3);color:var(--mut)}.pill.done{background:rgba(51,184,114,.16);color:#7fe0aa}.pill.prog{background:rgba(227,179,65,.16);color:#f1cf7a}
+.dt.isdone{background:var(--bg)}.dt.isdone p{color:var(--dim)}
+.ag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.at{position:relative;display:grid;gap:8px;align-content:start;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--s1);transition:transform var(--fast),border-color var(--fast),background var(--fast)}
+.at:hover{transform:translateY(-2px);border-color:var(--gc);background:var(--s2)}.at:active{transform:scale(.985)}
+.at svg{width:38px;height:38px;color:var(--gc)}.at h3{font:400 21px/1.05 var(--disp);text-transform:uppercase;margin:0}.at p{margin:0;color:var(--mut);font-size:13px;line-height:1.35}.at small{font-size:12px;font-weight:700;color:var(--dim)}.at small b{color:var(--ink)}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border-radius:18px;padding:16px 20px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(242,74,77,.22),rgba(74,128,245,.22)),var(--s1);transition:transform var(--fast),border-color var(--fast);margin-bottom:14px}
+.ck:hover{transform:translateY(-2px);border-color:var(--line2)}.ck h2{font-size:28px;text-transform:uppercase}.ck p{margin:2px 0 0;color:var(--mut);font-size:14px}.ck .ico{font-size:34px}
+.fwb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border-radius:18px;padding:14px 18px;margin-bottom:18px;border:1px solid rgba(242,74,77,.45);
+ background:radial-gradient(500px 160px at 0% 50%,rgba(242,74,77,.28),transparent 70%),var(--s1);transition:transform var(--fast),border-color var(--fast)}
+.fwb:hover{transform:translateY(-2px);border-color:var(--red)}.fwb .cd{display:grid;place-items:center;min-width:64px;padding:8px 10px;border-radius:12px;background:var(--red);color:#fff;font:400 28px/1 var(--disp)}
+.fwb .cd small{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}.fwb .eb{font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.fwb h2{font-size:24px;text-transform:uppercase;margin:2px 0}.fwb p{margin:0;color:var(--mut);font-size:13.5px}.fwb .done{color:#7fe0aa}
+.belt{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--s1);overflow:hidden}
+.belt .lb{flex:none;padding:10px 14px;background:linear-gradient(90deg,#e0b84a,#b8862b);color:#111;font:400 14px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.belt .vw{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.belt .tr{display:flex;gap:26px;width:max-content;animation:mq 50s linear infinite;padding:0 13px}.belt:hover .tr{animation-play-state:paused}
+.tk{display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:13.5px}.tk span{color:var(--dim);font-size:12.5px}@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:980px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.ag{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.ag::-webkit-scrollbar{display:none}.at{flex:0 0 210px;scroll-snap-align:start}}
+@media(max-width:600px){.fwb{grid-template-columns:auto minmax(0,1fr)}.fwb .btn{grid-column:1/-1}.fwb h2{font-size:20px}.today{grid-template-columns:1fr;padding:16px}.tr8{justify-content:space-between}.dg{gap:9px}.dt{min-height:0;grid-template-columns:1fr;padding:13px;gap:6px}.dt svg{grid-row:auto;width:32px;height:32px}.dt h3{font-size:20px}.dt p{display:none}.dt .ft{margin-top:2px;flex-wrap:wrap}.ck{grid-template-columns:minmax(0,1fr) auto}.ck .ico{display:none}.ck h2{font-size:24px}}
+</style>`;
+const ringSVG=(n,t)=>{const C=2*Math.PI*30;return `<div class="ring" role="img" aria-label="${n} of ${t} dailies done"><svg viewBox="0 0 72 72" width="72" height="72"><circle class="bgc" cx="36" cy="36" r="30"/><circle class="fg" cx="36" cy="36" r="30" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-n/t)}"/></svg><b>${n}/${t}</b></div>`};
+function fwBanner(){if(!fwOn())return '';const s=store.get(iqKey('fightweek',today())),d=fwDays(),m=FW.fights[0];
+ return `<a class="fwb" href="#iq/fightweek"><span class="cd">${d>0?d:'🥊'}<small>${d>1?'days':d===1?'day':d===0?'tonight':'done'}</small></span><div><span class="eb">Fight Week · ${esc(FW.short)}</span>
+ <h2>${esc(m.a)} vs. ${esc(m.b)}</h2><p>${s&&s.done?`<span class="done">✓ Today's card quiz: ${s.score} pts.</span> A new set tomorrow.`:'Ten questions on this week\'s card. A new set every day until fight night.'}</p></div><span class="btn">${s&&s.done?'See result':'Play'} →</span></a>`}
+function vHome(){const done=GAMES.filter(g=>dailyStatus(g.k)).length,st=streak(),next=GAMES.find(g=>!dailyStatus(g.k)),h=new Date().getHours();
+ const hi=h<5?'Late night, fighter':h<12?'Morning, fighter':h<17?'Afternoon, fighter':'Evening, fighter';
+ const champs=FX.filter(f=>f.cc).sort((a,b)=>(DIVS[a.d][2]>DIVS[b.d][2])-(DIVS[a.d][2]<DIVS[b.d][2])||DIVS[b.d][1]-DIVS[a.d][1]);
+ const tick=champs.map(f=>`<span class="tk">${flag(f.c)}<b>${esc(f.n)}</b><span>${esc(DIVS[f.d][0])}</span></span>`).join('');
+ const tile=g=>{const s=dailyStatus(g.k),pr=!s&&dailyStarted(g.k);return `<article class="dt${s?' isdone':''}" style="--gc:${g.c}">${EMB[g.k]}<h3>${g.t}</h3><p>${g.d}</p>
+  <div class="ft">${s?`<span class="pill ${s==='Missed'?'miss':'done'}">${s==='Missed'?'✗ Missed':'✓ '+esc(s)}</span>`:pr?'<span class="pill prog">● In progress</span>':'<span class="pill">Play →</span>'}<a class="alt" href="#${g.k}/${ALT[g.k][0]}">${ALT[g.k][1]}</a></div>
+  <a class="go" href="#${g.k}" aria-label="${s?'See today\'s':'Play today\'s'} ${esc(g.t)}"></a></article>`};
+ app.innerHTML=HOMECSS+`<section class="today"><div><span class="eb">Daily #${dayNo()} · ${esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}</span><h1>${hi}</h1>
+ <p>${done===GAMES.length?'All six done. The arcade is open.':`${GAMES.length-done} puzzle${GAMES.length-done===1?'':'s'} left today. Same puzzles for everyone, new ones at midnight UTC.`}</p></div>
+ <div class="tr8">${ringSVG(done,GAMES.length)}<div class="mini"><b>🔥 ${st}</b>day streak</div>${next?`<a class="btn" href="#${next.k}">${done?'Next':'Start'}: ${esc(next.t)} →</a>`:'<a class="btn" href="#arcade">Open the arcade →</a>'}</div></section>
+ ${fwBanner()}
+ <div class="sh"><h2>Today's dailies</h2><span>${done}/${GAMES.length} done</span></div><div class="dg">${GAMES.map(tile).join('')}</div>
+ <div class="sh"><h2>Arcade</h2><a href="#arcade">No limits · see all →</a></div><div class="ag">${arcCards()}</div>
+ <a class="ck" href="#cagekings"><span class="ico">🥊</span><div><h2>Cage Kings</h2><p>Our own 2D MMA fighting game: three rounds, strike, shoot and submit.</p></div><span class="btn g">Fight →</span></a>
+ <div class="belt"><span class="lb">Belt holders</span><div class="vw"><div class="tr">${tick}${tick}</div></div></div>`}
+
+// =================== FIGHT IQ ===================
+const TQ=[...TRIVIA.map(t=>({lv:t[0],q:t[1],a:t[2],w:t.slice(3)})),...SEASON.map(t=>({lv:t[0],q:t[1],a:t[2],w:t.slice(3),s:1}))];
+// fresh questions from the news agent: marked "Latest", also used in the 2026 mode and the daily
+const UQ=(UP&&Array.isArray(UP.questions)?UP.questions:[]).filter(okQ).filter(x=>!TQ.some(t=>t.q===x.q)).map(x=>({lv:x.lv,q:x.q,a:x.a,w:x.w.slice(),s:1,u:1,added:x.added||''}));
+TQ.push(...UQ);
+const LV={1:'Rookie',2:'Contender',3:'Champion'};
+const mkQ=(x,r)=>({lv:x.lv,q:x.q,a:x.a,o:shuf([x.a,...x.w],r),s:x.s,u:x.u,fw:x.fw,bio:x.bio});
+// questions generated from the fighter data, by level
+function genQ(r,lv){for(let k=0;k<40;k++){const P=shuf(FX,r),t=pick([...(lv===1?['country','nick','cc','div','from']:lv===2?['country','nick','champ','cc','fwin','div','from','gym','year']:['oldest','nick','country','exchamp','fwin','fhow','from','gym','year','event']),...(BIO.length>=8?['bio','bio']:[])],r);
+ const ok=f=>lv===1?f.f===3:lv===2?f.f>=2:f.f<=2;
+ if(t==='country'){const f=P.find(ok),pool=f&&Object.keys(COUNTRIES).filter(c=>c!==f.c&&(lv<3||COUNTRIES[c][1]===COUNTRIES[f.c][1]));if(!f||pool.length<3)continue;return {lv,q:`Which country does ${f.n} represent?`,a:COUNTRIES[f.c][0],w:shuf(pool,r).slice(0,3).map(c=>COUNTRIES[c][0])}}
+ if(t==='nick'){const f=P.find(x=>x.nk&&x.nk.length>3&&ok(x));if(!f)continue;const g=DIVS[f.d][2];let o=P.filter(x=>x!==f&&x.nk!==f.nk&&(lv===3?x.d===f.d:DIVS[x.d][2]===g));if(o.length<3)o=P.filter(x=>x!==f&&x.nk!==f.nk&&DIVS[x.d][2]===g);return {lv,q:`Who is nicknamed "${f.nk}"?`,a:f.n,w:o.slice(0,3).map(x=>x.n)}}
+ if(t==='champ'){const c=P.find(x=>x.ch&&x.f>=2);return {lv,q:'Which of these fighters has held a UFC title?',a:c.n,w:P.filter(x=>!x.ch&&x.f>=2).slice(0,3).map(x=>x.n)}}
+ if(t==='cc'){const c=P.find(x=>x.cc&&(lv>1||x.f===3));if(!c)continue;return {lv,q:'Which of these fighters holds a UFC title right now?',a:c.n,w:P.filter(x=>!x.cc&&x.f>=2).slice(0,3).map(x=>x.n)}}
+ if(t==='exchamp'){const c=P.find(x=>x.cc);return {lv,q:'All four have held UFC gold. Which one still holds a title?',a:c.n,w:P.filter(x=>x.ch&&!x.cc&&x.f>=2).slice(0,3).map(x=>x.n)}}
+ if(t==='fwin'){const x=pick(FT,r);if(lv===2&&(x.W.f<2||x.L.f<2))continue;const o=shuf(FX.filter(f=>f!==x.W&&f!==x.L&&f.d===x.W.d&&f.f>=2),r).slice(0,3);if(o.length<3)continue;
+  return {lv,q:`At ${x.ev} (${x.date.slice(0,4)}), who beat ${x.L.n}?`,a:x.W.n,w:o.map(f=>f.n)}}
+ if(t==='fhow'){const x=pick(FT,r),sig=h=>h.split(/[ ·(]/)[0]+'|'+((h.match(/round \d|\d+ seconds|final second/)||[''])[0]),k=sig(x.how),seen=new Set([k]),w=[];
+  for(const y of shuf(FT,r)){const ky=sig(y.how);if(!seen.has(ky)){seen.add(ky);w.push(y.how)}if(w.length===3)break}if(w.length<3)continue;
+  return {lv,q:`How did ${x.W.n} beat ${x.L.n} at ${x.ev}?`,a:x.how,w}}
+ if(t==='bio'){const x=pick(BIO,r);if(lv===1&&x.F.f<3||lv===2&&x.F.f<2)continue;const y=bioQ(r,lv,x,r()<.5?'who':'what');if(y)return y;continue}
+ if(t==='div'){const f=P.find(ok),g=f&&DIVS[f.d][2],o=f&&shuf(Object.keys(DIVS).filter(d=>d!==f.d&&DIVS[d][2]===g),r);if(!f||o.length<3)continue;
+  return {lv,q:`Which division does ${f.n} fight in?`,a:DIVS[f.d][0],w:o.slice(0,3).map(d=>DIVS[d][0])}}
+ if(t==='from'){const f=P.find(ok);if(!f)continue;const g=DIVS[f.d][2],o=P.filter(x=>x.c!==f.c&&DIVS[x.d][2]===g&&x.f>=2&&(lv<3||COUNTRIES[x.c][1]===COUNTRIES[f.c][1]));if(o.length<3)continue;
+  return {lv,q:`Which of these fighters represents ${COUNTRIES[f.c][0]}?`,a:f.n,w:o.slice(0,3).map(x=>x.n)}}
+ if(t==='gym'){const f=P.find(x=>x.tm&&TEAMS[x.tm]&&ok(x));if(!f)continue;const o=shuf(Object.keys(TEAMS).filter(k=>k!==f.tm),r);if(o.length<3)continue;
+  return {lv,q:`${f.n} trains with which team?`,a:TEAMS[f.tm],w:o.slice(0,3).map(k=>TEAMS[k])}}
+ if(t==='year'||t==='event'){const x=pick(FT,r);if(!x.W||!x.L||(lv===2&&(x.W.f<2||x.L.f<2)))continue;
+  // a rematch would make the answer ambiguous
+  if(FT.some(y=>y!==x&&[y.W,y.L].includes(x.W)&&[y.W,y.L].includes(x.L)))continue;
+  if(t==='year'){const y=+x.date.slice(0,4),o=shuf([-3,-2,-1,1,2,3].map(d=>y+d).filter(v=>v<=2026),r).slice(0,3);if(o.length<3)continue;
+   return {lv,q:`In which year did ${x.W.n} beat ${x.L.n}?`,a:String(y),w:o.map(String)}}
+  const o=[...new Set(shuf(FT.filter(y=>y.ev!==x.ev&&Math.abs(y.t-x.t)<4*365*864e5),r).map(y=>y.ev))].slice(0,3);if(o.length<3)continue;
+  return {lv,q:`At which event did ${x.W.n} beat ${x.L.n}?`,a:x.ev,w:o}}
+ if(t==='oldest'){const four=[];for(const f of P){if(f.f>=2&&!four.some(x=>x.b===f.b)&&(!four.length||Math.abs(f.b-four[0].b)<=4))four.push(f);if(four.length===4)break}if(four.length<4)continue;four.sort((a,b)=>a.b-b.b);return {lv,q:'Which of these fighters was born first?',a:four[0].n,w:four.slice(1).map(x=>x.n)}}}return null}
+function genU(r,lv,used,pref){let x=null;for(let k=0;k<8;k++){const y=genQ(r,lv);if(!y||used.has(y.q))continue;x=y;if(!pref||!SEEN.has(hsh(y.q)))break}if(x)used.add(x.q);return x}
+// =================== FIGHT WEEK ===================
+const fwDiv=f=>f.div==='CW'?'Catchweight':DIVS[f.div][0];
+const fwSlot={main:'Main card',prelim:'Prelims',early:'Early prelims'};
+const fwFind=n=>{const k=norm(n);return FX.find(f=>f.keys.includes(k))};
+// card-only questions, built from the fight card and from what data.js knows about the fighters on it
+function fwGen(r){const F=FW.fights,ev=FW.short,out=[],names=F.flatMap(f=>[f.a,f.b]),others=(...ex)=>shuf(names.filter(n=>!ex.includes(n)),r);
+ const gOf=f=>f.div==='CW'?'m':DIVS[f.div][2],gN=Object.fromEntries(F.flatMap(f=>[[f.a,gOf(f)],[f.b,gOf(f)]]));
+ const vs=f=>`${f.a} vs. ${f.b}`,add=(lv,q,a,w)=>{if(w.length>=3&&new Set([a,...w.slice(0,3)]).size===4)out.push({lv,q,a,w:w.slice(0,3),fw:1})};
+ add(1,`Which bout headlines ${ev}?`,vs(F[0]),shuf(F.slice(1),r).map(vs));
+ F.forEach((f,i)=>{const sameDiv=[...others(f.a,f.b).filter(n=>F.some(g=>g.div===f.div&&(g.a===n||g.b===n))),
+  // a women's bout needs women as the wrong answers, from the data if the card has too few
+  ...(DIVS[f.div]&&DIVS[f.div][2]==='w'?shuf(FX.filter(x=>DIVS[x.d][2]==='w'&&![f.a,f.b].map(norm).includes(norm(x.n))),r).map(x=>x.n):[])];
+  add(i<3?1:2,`Who does ${f.a} fight at ${ev}?`,f.b,[...new Set([...sameDiv,...others(f.a,f.b).filter(n=>gN[n]===gOf(f))])]);
+  add(i<3?1:2,`Who is ${f.b} up against at ${ev}?`,f.a,[...new Set([...sameDiv,...others(f.a,f.b).filter(n=>gN[n]===gOf(f))])]);
+  const g=f.div==='CW'?'m':DIVS[f.div][2],dv=shuf([...Object.keys(DIVS).filter(d=>d!==f.div&&DIVS[d][2]===g).map(d=>DIVS[d][0]),...(f.div!=='CW'?['Catchweight']:[])],r);
+  add(2,`${vs(f)} at ${ev} is at which weight?`,fwDiv(f),dv);
+  if(i)add(3,`Where on the ${ev} card is ${vs(f)}?`,fwSlot[f.slot]||'Main card',['Main event',...Object.values(fwSlot).filter(s=>s!==(fwSlot[f.slot]||'Main card'))])});
+ // card name (e.g. "King Green") paired with the data entry it matches
+ const known=names.map(n=>({n,f:fwFind(n)})).filter(x=>x.f);
+ for(const {n,f} of known){if(f.nk&&f.nk.length>3&&!norm(n).split(' ').includes(norm(f.nk)))add(2,`Which ${ev} fighter is nicknamed "${f.nk}"?`,n,others(n).filter(x=>gN[x]===gN[n]));
+  const cs=shuf(Object.keys(COUNTRIES).filter(c=>c!==f.c&&COUNTRIES[c][1]===COUNTRIES[f.c][1]),r).concat(shuf(Object.keys(COUNTRIES).filter(c=>c!==f.c),r));
+  add(2,`Which country does ${n} represent?`,COUNTRIES[f.c][0],[...new Set(cs.map(c=>COUNTRIES[c][0]))]);
+  // their backstory, if the bio agent has found one
+  for(const b of BIO.filter(b=>b.F===f)){const y=bioQ(r,3,b,'what');if(y)add(3,y.q,y.a,y.w)}
+  // their UFC history from the fight list
+  for(const x of FT.filter(x=>x.W===f||x.L===f)){const o=shuf(FX.filter(y=>y!==x.W&&y!==x.L&&y.d===x.W.d&&y.f>=2),r).map(y=>y.n);
+   add(3,`Card history: at ${x.ev} (${x.date.slice(0,4)}), who beat ${x.L.n}?`,x.W.n,o)}}
+ for(let k=0;k<3;k++){const four=[];for(const x of shuf(known.filter(x=>gN[x.n]==='m'),r))if(!four.some(y=>y.f.b===x.f.b)){four.push(x);if(four.length===4)break}
+  if(four.length===4&&new Set(four.map(x=>gN[x.n])).size===1){four.sort((a,b)=>a.f.b-b.f.b);add(3,`Of these ${ev} fighters, who was born first?`,four[0].n,four.slice(1).map(x=>x.n))}}
+ return out}
+function fwQuiz(r){const hand=(Array.isArray(FW.questions)?FW.questions:[]).filter(okQ).map(x=>({lv:x.lv,q:x.q,a:x.a,w:x.w.slice(),fw:1}));
+ const gen=fwGen(r),seen=new Set(),ans=new Set(),take=(arr,n)=>{const o=[];for(const x of arr){if(o.length>=n)break;if(!seen.has(x.q)&&!ans.has(x.a)){seen.add(x.q);ans.add(x.a);o.push(x)}}return o};
+ // the agent's hand-written questions first (newest card news), topped up from the generator, easiest first
+ const qs=[...take(shuf(hand,r),5)];for(const lv of [1,2,3,1,2,3,2,3,2,3])if(qs.length<10)qs.push(...take(shuf(gen.filter(x=>x.lv===lv),r),1));
+ if(qs.length<10)qs.push(...take(shuf(gen,r),10-qs.length));
+ return qs.slice(0,10).sort((a,b)=>a.lv-b.lv)}
+const fwCard=()=>`<div class="fwc">${FW.fights.map((f,i)=>`<div class="${i?'':'me'}"><span>${esc(f.a)}</span><small>${i?esc(fwSlot[f.slot]||''):'Main event'} · ${esc(fwDiv(f))}</small><span>${esc(f.b)}</span></div>`).join('')}</div>`;
+const fwDays=()=>Math.round((Date.parse(FW.date+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5);
+const fwWhen=()=>{const d=fwDays();return d>1?`${d} days to go`:d===1?'Tomorrow':d===0?'Fight night is today':'Results are in'};
+const IQRULE={'':'Ten questions that climb from Rookie to Champion level. Faster answers score more, streaks multiply your points, and question 10 is the title round: double points.',
+ practice:'Ten questions at the level you pick. No daily limit.',sudden:'One life. The questions keep coming and keep getting harder. One wrong answer or one timeout and you\'re finished.',
+ blitz:'60 seconds on the clock. Answer as many as you can. Every wrong answer costs you 3 seconds.',fightweek:'Ten questions on this week\'s card: who fights who, the weights, the late changes and the fighters\' history. A new set every day until fight night.','2026':'Ten questions on the 2026 season: title changes, upsets, the White House card and McGregor\'s comeback.'};
+const IQNAME={'':'Daily #'+dayNo(),practice:'Practice',sudden:'Sudden death',blitz:'Blitz 60','2026':'2026 season',fightweek:'Fight Week'};
+const iqKey=(m,d)=>m==='fightweek'?'iq:fightweek:'+d:'iq:'+d;
+let IQ=null;
+function iqInit(mode){if(mode==='fightweek'&&!fwOn())mode='';const daily=mode==='',saved=daily||mode==='fightweek',r=daily?rng('iq'+today()):mode==='fightweek'?rng('fw'+today()):rng(Math.random()),lvl=store.get('iqlv',2);let qs=[];
+ // the daily is the same for everyone, so it can't skip what you've seen; the other modes prefer unseen questions
+ const pick1=daily?shuf:fresh,used=new Set(),L=(lv,n,s)=>pick1(TQ.filter(x=>x.lv===lv&&!x.u&&(s==null||!!x.s===s)&&!used.has(x.q)),r).slice(0,n).map(x=>(used.add(x.q),x)),G=lv=>genU(r,lv,used,!daily);
+ // the newest agent questions (last 10 days) get a slot in the daily
+ const latest=()=>{const d=dayStr(10),x=shuf(UQ.filter(x=>x.lv<3&&(!x.added||x.added>=d)),r)[0];if(x){used.add(x.q);return [x]}return L(2,1,true)};
+ if(daily)qs=[...L(1,1),G(1),G(1),...L(2,1,false),...latest(),G(2),G(2),...L(3,1,false),...L(3,1,true),G(3)];
+ else if(mode==='fightweek')qs=fwQuiz(r);
+ else if(mode==='practice')qs=shuf([...L(lvl,6),G(lvl),G(lvl),G(lvl),G(lvl)],r);
+ else if(mode==='2026')qs=fresh(TQ.filter(x=>x.s),r).slice(0,10).sort((a,b)=>a.lv-b.lv);
+ qs=qs.filter(Boolean).map(x=>mkQ(x,r));
+ const s=saved?store.get(iqKey(mode,today())):null;
+ IQ={mode,day:today(),r,qs,used:new Set(qs.map(q=>q.q)),i:s?s.i:0,score:s?s.score:0,marks:s?s.marks:[],combo:0,peak:s?s.peak||0:0,phase:s&&s.done?'done':'intro',end:0,lvl}}
+function iqSave(){if(IQ.mode===''||IQ.mode==='fightweek')store.set(iqKey(IQ.mode,IQ.day),{i:IQ.i,score:IQ.score,marks:IQ.marks,peak:IQ.peak,done:IQ.phase==='done'})}
+function iqQ(){if(IQ.qs[IQ.i])return IQ.qs[IQ.i];if(IQ.mode!=='sudden'&&IQ.mode!=='blitz')return null;const n=IQ.i,lv=IQ.mode==='blitz'?(n<6?1:n<14?2:3):(n<4?1:n<10?2:3);
+ let x=IQ.r()<.45?genU(IQ.r,lv,IQ.used,true):null;if(!x)x=fresh(TQ.filter(t=>t.lv===lv&&!IQ.used.has(t.q)),IQ.r)[0]||genU(IQ.r,lv,IQ.used,true)||genQ(IQ.r,2);IQ.used.add(x.q);const q=mkQ(x,IQ.r);IQ.qs.push(q);return q}
+function vIQ(mode){if(mode==='fightweek'&&!fwOn()){location.hash='#iq';return}if(!IQ||IQ.mode!==mode||(mode!==''&&mode!=='fightweek'&&IQ.phase==='done')||IQ.day!==today())iqInit(mode);iqDraw()}
+function iqFinish(){IQ.phase='done';clearQ();if(T){clearInterval(T);T=null}iqSave();if(IQ.mode==='')markPlayed();
+ const k='iq:'+IQ.mode+(IQ.mode==='practice'?IQ.lvl:''),v=IQ.mode==='sudden'||IQ.mode==='blitz'?IQ.marks.filter(Boolean).length:IQ.score;IQ.rec=best(k,v);(IQ.rec.nw&&v>0?SFX.win:SFX.bell)();if(IQ.rec.nw&&v>0)flash('win')}
+function iqDraw(){clearQ();const m=IQ.mode,head=gHead('iq','Fight IQ','How well do you really know the fight game?',m);
+ if(IQ.phase==='intro'){const k='iq:'+m+(m==='practice'?IQ.lvl:''),b=best(k).b;
+  app.innerHTML=`<div class="col">${head}${introHTML({tag:m==='fightweek'?`Fight Week · ${fwWhen()}`:IQNAME[m],chip:m==='fightweek'?'r':'v',title:m==='sudden'?'Sudden death':m==='blitz'?'Blitz 60':m==='2026'?'The 2026 season':m==='fightweek'?esc(FW.event):'Fight IQ',rules:IQRULE[m],cta:IQ.i>0?'Continue':'Start',
+   extra:m==='fightweek'?fwCard():m==='practice'?`<div class="seg" style="margin:0">${[1,2,3].map(l=>`<a href="#iq/practice" data-lv="${l}" class="${IQ.lvl===l?'on':''}">${LV[l]}</a>`).join('')}</div>`:'',
+   best:b?`<div><b>${b}</b><span>${m==='sudden'?'best run':m==='blitz'?'best in 60s':'best score'}</span></div>`:''})}</div>`;
+  for(const a of app.querySelectorAll('[data-lv]'))a.onclick=e=>{e.preventDefault();store.set('iqlv',+a.dataset.lv);iqInit('practice');iqDraw()};
+  $('#go').onclick=()=>countdown(()=>{IQ.phase='play';if(m==='blitz')IQ.end=Date.now()+60000;iqDraw()});return}
+ if(IQ.phase==='done'){const n=IQ.marks.filter(Boolean).length,rec=IQ.rec||best('iq:'+m+(m==='practice'?IQ.lvl:''));let o;
+  const marks=IQ.marks.map(x=>x?'🟩':'🟥').join('');
+  if(m==='sudden')o={tag:'Sudden death',pre:'<span class="mut">You survived</span>',big:n,count:n,lines:`<p class="mut" style="margin:0">${n===1?'question':'questions'} before the knockout${rec.nw&&n?' · <b style="color:var(--volt)">new best!</b>':` · best ${rec.b}`}</p>`,share:`Are You Casual? · Fight IQ Sudden Death\nSurvived ${n} question${n===1?'':'s'} 🥊`};
+  else if(m==='blitz')o={tag:'Blitz 60',pre:'<span class="mut">Right answers in 60 seconds</span>',big:n,count:n,lines:`<p class="mut" style="margin:0">${IQ.marks.length} answered · ${IQ.score} pts${rec.nw&&n?' · <b style="color:var(--volt)">new best!</b>':` · best ${rec.b}`}</p>`,share:`Are You Casual? · Fight IQ Blitz\n${n} right in 60 seconds ⚡`};
+  else o={tag:m==='practice'?'Practice · '+LV[IQ.lvl]:IQNAME[m],big:IQ.score,count:IQ.score,lines:`<div class="stats"><div><b>${n}/${IQ.marks.length}</b><span>right</span></div><div><b>${IQ.peak}</b><span>best streak</span></div><div><b>${rec.b}</b><span>${rec.nw?'new best!':'best score'}</span></div></div>`,
+   share:`Are You Casual? · ${m==='fightweek'?'Fight Week: '+FW.short:'Fight IQ '+(m===''?'#'+dayNo():m==='2026'?'(2026 season)':'(practice, '+LV[IQ.lvl]+')')}\n${marks}\n${n}/${IQ.marks.length} · ${IQ.score} pts · streak ${IQ.peak}`};
+  o.again=m===''||m==='fightweek'?'<a class="btn g" href="#iq/sudden">Try Sudden Death</a>':'<a class="btn g" href="#" id="again">Go again</a>';o.onAgain=()=>{iqInit(m);iqDraw()};
+  app.innerHTML=`<div class="col">${head}${resultBox(o)}</div>`;bindResult(o);return}
+ // ---- play
+ const q=iqQ();if(q)seeQ(q.q);const fixed=m!=='sudden'&&m!=='blitz',last=(m===''||m==='fightweek')&&IQ.i===IQ.qs.length-1,lim=m==='sudden'?12:15;
+ const mult=1+.25*Math.min(IQ.combo,4);
+ app.innerHTML=`<style>.qq{font-size:clamp(21px,2.8vw,28px);font-weight:800;line-height:1.28;margin:16px 0 18px}.qo{display:grid;gap:10px}
+ .qb{position:relative;display:flex;gap:12px;align-items:center;min-height:60px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);text-align:left;font-weight:700;font-size:16.5px;cursor:pointer;transition:transform .1s,background .15s}
+ .qb kbd{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--s3);font:700 12px Inter;color:var(--mut)}
+ .qb:hover:not(:disabled){background:var(--s3);transform:translateX(3px)}.qb:disabled{cursor:default}
+ .qb.ok{background:rgba(47,191,113,.22);border-color:var(--g)}.qb.no{background:rgba(255,59,59,.2);border-color:var(--red)}.qb.dim{opacity:.45}
+ .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dots{display:flex;gap:4px}.dots i{width:9px;height:9px;border-radius:3px;background:var(--s3)}.dots i.ok{background:var(--g)}.dots i.no{background:var(--red)}
+ .title{background:linear-gradient(90deg,#e0b84a,#b8862b);color:#111}</style>
+ <div class="col">${head}<div class="arena" id="qbox"><div class="qtop"><span class="dsp" style="font-size:22px">${fixed?`Q${IQ.i+1}<span class="dim">/${IQ.qs.length}</span>`:`Q${IQ.i+1}`}</span>
+ ${fixed?`<span class="dots">${IQ.qs.map((_,i)=>`<i class="${i<IQ.marks.length?(IQ.marks[i]?'ok':'no'):''}"></i>`).join('')}</span>`:m==='blitz'?`<span class="clock" id="clk">60</span>`:`<span class="chip r">❤ 1 life</span>`}
+ <b class="dsp" style="font-size:24px;color:var(--volt)" id="sc">${m==='sudden'?IQ.marks.filter(Boolean).length:IQ.score}</b></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="chip ${last?'title':q.lv===3?'r':q.lv===2?'bl':''}">${last?'🏆 Title round · double points':LV[q.lv]+' question'}${q.fw?' · Fight Week':q.bio?' · Backstory':q.u?' · Latest':q.s?' · 2026':''}</span>${IQ.combo>=2?`<span class="combo pop">🔥 ${IQ.combo} streak · ×${mult}</span>`:''}</div>
+ ${m==='blitz'?'':'<div class="tbar" id="tb"><i style="width:100%"></i></div>'}<div class="qq pop">${esc(q.q)}</div>
+ <div class="qo">${q.o.map((o,i)=>`<button class="qb pop" style="--d:${.05*i}s" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+ ${m==='blitz'?'':'<p class="sm dim" style="margin:12px 0 0;text-align:center">Keys 1–4 answer fastest</p>'}</div></div>`;
+ const qEnd=Date.now()+lim*1000;let lock=false,lastS=99;
+ const answer=i=>{if(lock||IQ.phase!=='play')return;lock=true;clearQ();const ok=i!=null&&q.o[i]===q.a,left=Math.max(0,Math.ceil((qEnd-Date.now())/1000)),btns=[...app.querySelectorAll('.qb')];
+  btns.forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(q.o[bi]===q.a)b.classList.add('ok');else if(bi===i)b.classList.add('no');else b.classList.add('dim')});
+  IQ.marks.push(ok?1:0);
+  if(ok){IQ.combo++;IQ.peak=Math.max(IQ.peak,IQ.combo);const pts=m==='sudden'?1:m==='blitz'?Math.round(100*mult):Math.round((100+left*10)*mult*(last?2:1));IQ.score+=pts;
+   SFX.ok();flash('ok');floatTxt(btns[i],m==='sudden'?'+1':`+${pts}${mult>1?' ×'+mult:''}`);const sc=$('#sc');if(sc)sc.textContent=m==='sudden'?IQ.marks.filter(Boolean).length:IQ.score}
+  else{IQ.combo=0;SFX.no();flash('no');shake($('#qbox'));if(m==='blitz'){IQ.end-=3000;floatTxt($('#clk'),'−3s','var(--red)')}else if(i==null)floatTxt($('#qbox'),'TIME!','var(--red)')}
+  IQ.i++;if((m==='sudden'&&!ok)||(fixed&&IQ.i>=IQ.qs.length)){iqFinish();later(iqDraw,1300);return}
+  iqSave();later(()=>{if(IQ.phase==='play')iqDraw()},m==='blitz'?520:1250)};
+ for(const b of app.querySelectorAll('.qb'))b.onclick=()=>answer(+b.dataset.i);
+ IQ.answer=answer;
+ if(m==='blitz'){const upd=()=>{const ms=IQ.end-Date.now(),c=$('#clk');if(c){const s=Math.max(0,Math.ceil(ms/1000));c.textContent=s;c.classList.toggle('low',ms<10000);if(ms<10000&&s!==lastS){lastS=s;SFX.tick()}}
+   if(ms<=0&&IQ.phase==='play'){iqFinish();iqDraw()}};upd();if(!T)T=setInterval(upd,100);else IQ.upd=upd;return}
+ QT=setInterval(()=>{const ms=qEnd-Date.now(),tb=$('#tb');if(!tb){clearQ();return}tb.firstChild.style.width=Math.max(0,ms/(lim*10))+'%';tb.classList.toggle('low',ms<5000);
+  const s=Math.ceil(ms/1000);if(ms<5000&&s!==lastS&&s>0){lastS=s;SFX.tick()}if(ms<=0)answer(null)},100)}
+document.addEventListener('keydown',e=>{if(!cur.startsWith('iq')||!IQ||IQ.phase!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-4]$/.test(e.key)&&IQ.answer){e.preventDefault();IQ.answer(+e.key-1)}});
+
+// =================== SIX ROUNDS ===================
+let SIX=null;
+function evalW(g,a){const res=Array(a.length).fill('b'),cnt={};for(let i=0;i<a.length;i++){if(g[i]===a[i])res[i]='g';else cnt[a[i]]=(cnt[a[i]]||0)+1}for(let i=0;i<a.length;i++)if(res[i]!=='g'&&cnt[g[i]]){res[i]='y';cnt[g[i]]--}return res}
+function sixInit(mode){const daily=mode==='',pool=FX.filter(f=>f.w&&(mode==='hard'||f.f>=2)),t=pick(pool,daily?rng('six'+today()):rng(Math.random())),s=daily?store.get('six:'+today()):null;
+ SIX={mode,day:today(),t:t.id,g:s?s.g:[],cur:'',done:s?s.done:false,won:s?s.won:false,anim:-1}}
+function sixSave(){if(SIX.mode==='')store.set('six:'+SIX.day,{g:SIX.g,done:SIX.done,won:SIX.won})}
+function vSix(mode){if(!SIX||SIX.mode!==mode||(mode===''&&SIX.day!==today()))sixInit(mode);sixDraw()}
+function sixKey(k){if(!SIX||SIX.done)return;const a=byId[SIX.t].w;
+ if(k==='DEL'){SIX.cur=SIX.cur.slice(0,-1);SFX.key()}
+ else if(k==='ENTER'){if(SIX.cur.length<a.length){toast(`The name has ${a.length} letters`);shake($('#currow'));SFX.no();return}
+  SIX.g.push(SIX.cur);SIX.cur='';SIX.anim=SIX.g.length-1;const won=SIX.g[SIX.anim]===a;if(won){SIX.done=true;SIX.won=true}else if(SIX.g.length>=6)SIX.done=true;sixSave();
+  for(let i=0;i<a.length;i++)SFX.flip(i);const fin=SIX.done;if(fin){const ms=a.length*120+450;if(SIX.mode==='')markPlayed();
+   if(SIX.mode!==''){const k='six:'+SIX.mode+':run',r=won?store.get(k,0)+1:0;store.set(k,r);best('six:'+SIX.mode,r)}
+   later(()=>{won?(SFX.win(),flash('win')):SFX.no()},ms)}}
+ else if(SIX.cur.length<a.length){SIX.cur+=k;SFX.key()}sixDraw()}
+function sixDraw(){const f=byId[SIX.t],a=f.w,L=a.length,n=SIX.g.length,hard=SIX.mode==='hard',anim=SIX.anim;SIX.anim=-1;
+ const head=gHead('six','Six Rounds','Guess the fighter\'s surname in six tries. Any letters count as a guess.',SIX.mode);
+ const rows=[];for(let r=0;r<6;r++){const g=SIX.g[r],ev=g?evalW(g,a):null,txt=g||(r===n&&!SIX.done?SIX.cur:''),fl=r===anim,winRow=SIX.won&&r===n-1;
+  rows.push(`<div class="wr" ${r===n&&!SIX.done?'id="currow"':''} style="grid-template-columns:repeat(${L},1fr)">${Array.from({length:L},(_,i)=>`<span class="wt ${ev?ev[i]:txt[i]?'f':''}${fl?' flip':''}${winRow&&!fl?' bounce':''}" style="--d:${fl?i*.12:i*.06}s">${esc(txt[i]||'')}</span>`).join('')}</div>`)}
+ const ks={};for(const g of SIX.g){const ev=evalW(g,a);[...g].forEach((ch,i)=>{const v=ev[i],o=ks[ch];if(!o||v==='g'||(v==='y'&&o==='b'))ks[ch]=v})}
+ const kb=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'].map(r=>`<div class="kr">${[...r].map(c=>c==='+'?'<button class="kk w" data-k="ENTER">Enter</button>':c==='-'?'<button class="kk w" data-k="DEL" aria-label="Delete">⌫</button>':`<button class="kk ${ks[c]||''}" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+ const hints=hard?[`<span class="chip r">Hard: any fighter, no hints</span>`,`<span class="chip">${L} letters</span>`].join(''):[`<span class="chip">${L} letters</span>`,n>=2?`<span class="chip v pop">${esc(DIVS[f.d][0])}</span>`:`<span class="chip">🔒 Division after 2 guesses</span>`,n>=4?`<span class="chip v pop">${flag(f.c)} ${esc(COUNTRIES[f.c][0])}</span>`:`<span class="chip">🔒 Country after 4</span>`,n>=5?`<span class="chip v pop">First name: ${esc(f.n[0])}…</span>`:''].join('');
+ let end='',o=null;if(SIX.done){const run=SIX.mode!==''?store.get('six:'+SIX.mode+':run',0):0;
+  o={tag:SIX.won?`Won in ${n}`:'Out of rounds',pre:SIX.won?'<span class="stamp chip v" style="font-size:15px">WINNER</span>':'<span class="stamp chip r" style="font-size:15px">KO\'d</span>',big:`${flag(f.c,40)} ${esc(f.n)}`,name:1,
+   lines:`<p class="mut" style="margin:0">${esc(DIVS[f.d][0])}${f.nk?` · "${esc(f.nk)}"`:''}${f.cc?' · current UFC champion':f.ch?' · former UFC champion':''}</p>${SIX.mode!==''?`<div class="stats"><div><b>${run}</b><span>win streak</span></div><div><b>${best('six:'+SIX.mode).b}</b><span>best streak</span></div></div>`:''}`,
+   share:`Are You Casual? · Six Rounds ${SIX.mode===''?'#'+dayNo():hard?'(hard)':'(practice)'} ${SIX.won?n:'X'}/6\n${SIX.g.map(g=>evalW(g,a).map(v=>v==='g'?'🟩':v==='y'?'🟨':'⬛').join('')).join('\n')}`,
+   again:SIX.mode===''?'<a class="btn g" href="#six/hard">Try hard mode</a>':`<a class="btn g" href="#" id="again">Next word</a>`,onAgain:()=>{sixInit(SIX.mode);sixDraw()}};end=resultBox(o)}
+ app.innerHTML=`<style>.wb{display:grid;gap:7px;max-width:${Math.min(L*64,460)}px;margin:0 auto 16px;perspective:600px}.wr{display:grid;gap:7px}
+ .wt{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line);border-radius:11px;font:400 clamp(22px,4.6vw,34px)/1 var(--disp);text-transform:uppercase;background:#0e0e11}
+ .wt.f{border-color:#5c5c66;animation:pop .15s}.wt.g{background:var(--g);border-color:var(--g);box-shadow:0 0 18px rgba(47,191,113,.35)}.wt.y{background:var(--y);border-color:var(--y);color:#111}.wt.b{background:var(--b);border-color:var(--b)}
+ .wt.flip{animation:flip .55s ease both;animation-delay:var(--d)}@keyframes flip{0%{transform:rotateX(0);background:#0e0e11;border-color:#5c5c66;color:var(--ink);box-shadow:none}49%{background:#0e0e11;border-color:#5c5c66;color:var(--ink);box-shadow:none}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+ .wt.bounce{animation:bnc .5s ease both;animation-delay:var(--d)}@keyframes bnc{40%{transform:translateY(-14px)}}
+ .kb{display:grid;gap:6px;max-width:540px;margin:0 auto}.kr{display:flex;gap:5px;justify-content:center}.kk{flex:1;min-width:0;height:56px;border:0;border-radius:9px;background:#4a4a54;font-weight:800;cursor:pointer;font-size:15px;padding:0;transition:transform .08s}.kk:active{transform:scale(.92)}.kk.w{flex:1.6;font-size:13px}
+ .kk.g{background:var(--g)}.kk.y{background:var(--y);color:#111}.kk.b{background:#222228;color:#55545c}.hints{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}</style>
+ <div class="col">${head}<div class="hints">${hints}</div><div class="wb">${rows.join('')}</div>${SIX.done?end:`<div class="kb">${kb}</div>`}</div>`;
+ for(const b of app.querySelectorAll('.kk'))b.onclick=()=>sixKey(b.dataset.k);if(o)bindResult(o)}
+document.addEventListener('keydown',e=>{if(!cur.startsWith('six')||!SIX||SIX.done||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+ if(e.key==='Enter'){e.preventDefault();sixKey('ENTER')}else if(e.key==='Backspace'){e.preventDefault();sixKey('DEL')}else if(/^[a-z]$/i.test(e.key))sixKey(e.key.toUpperCase())});
+
+// =================== MYSTERY FIGHTER ===================
+let MY=null;
+function myInit(mode){const daily=mode==='',t=daily?pick(FX.filter(f=>f.f>=2),rng('mys'+today())):pick(mode==='hard'?FX:FX.filter(f=>f.f>=2),rng(Math.random())),s=daily?store.get('mystery:'+today()):null;
+ MY={mode,day:today(),t:t.id,g:s?s.g:[],done:s?s.done:false,won:s?s.won:false,max:mode==='hard'?6:8}}
+function mySave(){if(MY.mode==='')store.set('mystery:'+MY.day,{g:MY.g,done:MY.done,won:MY.won})}
+function vMys(mode){if(!MY||MY.mode!==mode||(mode===''&&MY.day!==today()))myInit(mode);myDraw()}
+function cmp(g,t){const gl=DIVS[g.d],tl=DIVS[t.d],ord=gl[2]==='m'?MEN:WOMEN;
+ return {c:g.c===t.c?'g':COUNTRIES[g.c][1]===COUNTRIES[t.c][1]?'y':'b',d:g.d===t.d?'g':(gl[2]===tl[2]&&Math.abs(ord.indexOf(g.d)-ord.indexOf(t.d))===1)?'y':'b',dar:g.d===t.d?'':tl[1]>gl[1]?'↑':tl[1]<gl[1]?'↓':'',
+  b:g.b===t.b?'g':Math.abs(g.b-t.b)<=2?'y':'b',bar:t.b>g.b?'↑':t.b<g.b?'↓':'',t:!!g.ch===!!t.ch?'g':'b'}}
+function myDraw(){const t=byId[MY.t],n=MY.g.length,hard=MY.mode==='hard';
+ const head=gHead('mystery','Mystery Fighter','Green: match. Yellow: close (same continent, next division, born within 2 years). ↑ means the answer is heavier or born later; ↓ lighter or earlier.',MY.mode);
+ const rows=MY.g.map((id,ri)=>{const g=byId[id],c=cmp(g,t),nw=ri===n-1;const cell=(cls,txt,k)=>`<span class="mc ${cls}${nw?' pop':''}" style="--d:${nw?k*.12:0}s">${txt}</span>`;
+  return `<div class="mr">${cell('nm',`${flag(g.c)}<b>${esc(g.n)}</b>`,0)}${cell(c.c,esc(COUNTRIES[g.c][0]),1)}${cell(c.d,`${esc(SHORT[g.d])} ${c.dar}`,2)}${cell(c.b,`${g.b} ${c.bar}`,3)}${cell(c.t,g.ch?'Yes':'No',4)}</div>`}).reverse().join('');
+ let end='',o=null;if(MY.done){o={tag:MY.won?`Found in ${n}`:'Out of guesses',pre:MY.won?'<span class="stamp chip v" style="font-size:15px">FOUND</span>':'<span class="stamp chip r" style="font-size:15px">ESCAPED</span>',big:`${flag(t.c,40)} ${esc(t.n)}`,name:1,
+  lines:`<p class="mut" style="margin:0">${esc(DIVS[t.d][0])} · born ${t.b}${t.nk?` · "${esc(t.nk)}"`:''}${t.cc?' · current UFC champion':''}</p>`,
+  share:`Are You Casual? · Mystery Fighter ${MY.mode===''?'#'+dayNo():hard?'(hard)':'(practice)'} ${MY.won?n:'X'}/${MY.max}\n${MY.g.map(id=>{const c=cmp(byId[id],t);return [c.c,c.d,c.b,c.t].map(v=>v==='g'?'🟩':v==='y'?'🟨':'⬛').join('')}).join('\n')}`,
+  again:MY.mode===''?'<a class="btn g" href="#mystery/hard">Try hard mode</a>':'<a class="btn g" href="#" id="again">New fighter</a>',onAgain:()=>{myInit(MY.mode);myDraw()}};end=resultBox(o)}
+ const hint=!MY.done&&!hard&&n>=5?`<p class="sm pop" style="text-align:center;margin:10px 0 0;color:var(--volt)">Hint: ${t.nk?`their nickname starts with "${esc(t.nk.slice(0,t.nk.startsWith('The ')?5:1))}"`:`their first name starts with ${esc(t.n[0])}`}</p>`:'';
+ const pips=`<span class="pips">${Array.from({length:MY.max},(_,i)=>`<i class="${i<n?'u':''}"></i>`).join('')}</span>`;
+ app.innerHTML=`<style>.mg{display:grid;gap:7px;margin-top:14px}.mr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:6px}.mh span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:center}.mh span:first-child{text-align:left}
+ .mc{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:54px;padding:6px;border-radius:11px;font-weight:800;font-size:14px;line-height:1.15;background:var(--b)}.mc.nm{justify-content:flex-start;text-align:left;background:var(--s2)}.mc.g{background:var(--g);box-shadow:0 0 16px rgba(47,191,113,.3)}.mc.y{background:var(--y);color:#111}
+ .pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;background:var(--volt)}.pips i.u{background:var(--s3)}
+ @media(max-width:600px){.mr{grid-template-columns:repeat(4,minmax(0,1fr))}.mc.nm{grid-column:1/-1;min-height:34px}.mh span:first-child{display:none}.mc{font-size:12.5px;min-height:46px}}</style>
+ <div class="col">${head}${MY.done?end:`<div class="arena"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b class="dsp" style="font-size:22px">Guess ${n+1} of ${MY.max}</b>${pips}</div>${acHTML('myin','Type a fighter, e.g. Jon Jones')}${hint}</div>`}
+ <div class="mg">${n?`<div class="mr mh"><span>Fighter</span><span>Country</span><span>Division</span><span>Born</span><span>UFC title</span></div>`:''}${rows}</div></div>`;
+ if(o){bindResult(o);return}
+ acBind('myin',f=>{MY.g.push(f.id);const won=f.id===MY.t;if(won){MY.done=true;MY.won=true}else if(MY.g.length>=MY.max)MY.done=true;mySave();
+  if(MY.done){if(MY.mode==='')markPlayed();later(()=>{won?(SFX.win(),flash('win')):SFX.no()},300)}else{const c=cmp(f,byId[MY.t]);(c.c==='g'||c.d==='g'||c.b==='g'?SFX.ok:SFX.beep)()}myDraw()},
+  {skip:f=>MY.g.includes(f.id),miss:()=>toast('Not in our fighter list: pick a name from the suggestions')})}
+
+// =================== UNDERCARD ===================
+// rarity tiers come from each fighter's fame rating (f) in data.js
+const TIER={3:['Main event',10,'🟥'],2:['Main card',25,'🟨'],1:['Prelims',50,'🟩']};
+const UCP=(()=>{const P=[],add=(text,fn)=>{const v=FX.filter(fn);if(v.length>=4&&v.some(f=>f.f===1))P.push({text,fn})};
+ for(const c in COUNTRIES)add(`Name a fighter from ${COUNTRIES[c][0]}`,f=>f.c===c);
+ for(const c in COUNTRIES)add(`Name a UFC champion from ${COUNTRIES[c][0]}`,f=>f.c===c&&f.ch);
+ for(const d in DIVS)add(`Name a fighter best known at ${DIVS[d][0].toLowerCase()}`,f=>f.d===d);
+ for(const k of new Set(Object.values(COUNTRIES).map(x=>x[1])))add(`Name a fighter from ${k==='Europe'?'Europe (Russia and Georgia count)':k}`,f=>COUNTRIES[f.c][1]===k);
+ add('Name a fighter born in the 1970s',f=>f.b<1980);add('Name a fighter born in the 1980s',f=>f.b>=1980&&f.b<1990);add('Name a fighter born in 1995 or later',f=>f.b>=1995);
+ add('Name a women\'s fighter',f=>DIVS[f.d][2]==='w');add('Name a former or current UFC champion',f=>f.ch);add('Name a fighter who never held a UFC title',f=>!f.ch);
+ add('Name a current UFC champion',f=>f.cc);
+ for(const t in TEAMS)add(`Name a fighter best known for training at ${TEAMS[t]}`,f=>f.tm===t);add('Name a fighter whose nickname starts with "The"',f=>f.nk&&f.nk.startsWith('The '));return P})();
+let UC=null;
+function ucInit(mode){const daily=mode==='',r=daily?rng('uc'+today()):rng(Math.random()),s=daily?store.get('undercard:'+today()):null;
+ UC={mode,day:today(),r,ps:shuf(UCP.map((_,i)=>i),r).slice(0,mode==='survival'?UCP.length:7),a:s?s.a:[],done:s?s.done:false,show:null,phase:s&&(s.done||s.a.length)?'play':'intro'}}
+function ucSave(){if(UC.mode==='')store.set('undercard:'+UC.day,{a:UC.a,done:UC.done})}
+function vUC(mode){if(!UC||UC.mode!==mode||(mode!==''&&UC.done&&!UC.show)||(mode===''&&UC.day!==today()))ucInit(mode);ucDraw()}
+function ucDraw(){clearQ();const m=UC.mode,surv=m==='survival',i=UC.a.length,tot=UC.a.reduce((t,x)=>t+x.pts,0),N=surv?null:7,lim=surv?15:25;
+ if(surv&&i>=UC.ps.length)UC.ps=UC.ps.concat(shuf(UCP.map((_,k)=>k),UC.r));
+ const head=gHead('undercard','Undercard','Name a fighter who fits before the clock runs out. Headliners everyone knows score 10. Dig deeper for 25 or 50.',m);
+ const css=`<style>.ucp{font:400 clamp(26px,3.8vw,38px)/1.08 var(--disp);text-transform:uppercase;margin:16px 0}.lad{display:flex;gap:5px;margin:4px 0;width:100%;justify-content:center}.lad i{flex:1;height:10px;border-radius:4px;background:var(--s3);max-width:80px}
+ .lad i.t3{background:var(--red)}.lad i.t2{background:var(--y)}.lad i.t1{background:var(--g)}.lad i.t0{background:#55555f}.tiers{display:flex;gap:6px;flex-wrap:wrap}.ex{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+ .rv{display:grid;gap:10px;justify-items:center;text-align:center;padding:10px 0}.rv .pts{font:400 80px/1 var(--disp)}</style>`;
+ const ladder=`<div class="lad">${(surv?UC.a:UC.ps.slice(0,7)).map((_,k)=>{const x=UC.a[k];return `<i class="${x?'t'+(x.tier||0):''}"></i>`}).join('')}</div>`;
+ if(UC.phase==='intro'){const b=best('uc:'+m).b;app.innerHTML=css+`<div class="col">${head}${introHTML({tag:m===''?'Daily #'+dayNo():surv?'Survival':'Practice',chip:surv?'r':'v',title:surv?'Survival':'Undercard',
+  rules:surv?'Prompts keep coming, 15 seconds each. A wrong answer or a timeout ends your run. Rare answers score big.':'Seven prompts, 25 seconds each, one answer per prompt. Everyone says the headliners: dig deeper for bigger points.',
+  extra:'<div class="tiers" style="justify-content:center"><span class="chip">🟥 Main event 10</span><span class="chip">🟨 Main card 25</span><span class="chip">🟩 Prelims 50</span></div>',best:b?`<div><b>${b}</b><span>best ${surv?'run score':'score'}</span></div>`:''})}</div>`;
+  $('#go').onclick=()=>countdown(()=>{UC.phase='play';ucDraw()});return}
+ if(UC.done&&!UC.show){const rec=best('uc:'+m,tot),share=`Are You Casual? · Undercard ${m===''?'#'+dayNo():surv?'Survival':'(practice)'}\n${UC.a.map(x=>x.tier?TIER[x.tier][2]:'⬛').join('')}\n${tot} pts${surv?` · ${UC.a.filter(x=>x.pts).length} answers`:''}`;
+  const o={tag:surv?'Survival':m===''?'Daily #'+dayNo():'Practice card',pre:surv?`<span class="mut">${UC.a.filter(x=>x.pts).length} answers before the miss</span>`:'',big:tot,count:tot,
+   lines:`${ladder}<div class="stats"><div><b>${rec.b}</b><span>${rec.nw&&tot?'new best!':'best'}</span></div><div><b>${UC.a.filter(x=>x.tier===1).length}</b><span>deep cuts</span></div></div><div style="display:grid;gap:6px;width:100%;text-align:left">${UC.a.map((x,k)=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><span class="sm">${esc(UCP[UC.ps[k]].text)}</span><span class="sm"><b>${x.id?esc(byId[x.id].n):'—'}</b> <span style="color:${x.pts?'var(--volt)':'var(--dim)'}">${x.pts?'+'+x.pts:esc(x.why)}</span></span></div>`).join('')}</div><p class="sm dim" style="margin:0">Rarity comes from our own fame rating for each fighter, not from other players' answers.</p>`,
+   share,again:m===''?'<a class="btn g" href="#undercard/survival">Try Survival</a>':'<a class="btn g" href="#" id="again">Go again</a>',onAgain:()=>{ucInit(m);UC.phase='play';ucDraw()}};
+  app.innerHTML=css+`<div class="col">${head}${resultBox(o)}</div>`;bindResult(o);return}
+ if(UC.show){const x=UC.show,p=UCP[UC.ps[UC.a.length-1]],deep=shuf(FX.filter(f=>p.fn(f)&&f.f===1&&f.id!==x.id),Math.random).slice(0,4);
+  app.innerHTML=css+`<div class="col">${head}<div class="arena">${ladder}<div class="rv"><span class="sm mut">${esc(p.text)}</span>${x.id?`<b style="font-size:20px">${flag(byId[x.id].c)} ${esc(byId[x.id].n)}</b>`:''}
+  <div class="pts pop" style="color:${x.pts?'var(--volt)':'var(--dim)'}">${x.pts?'+'+x.pts:'0'}</div><span class="stamp chip ${x.tier===1?'v':x.pts?'bl':'r'}" style="font-size:15px">${x.tier?TIER[x.tier][0].toUpperCase():esc(x.why).toUpperCase()}</span>
+  ${deep.length?`<div class="sm mut" style="margin-top:6px">Deep cuts that fit:</div><div class="ex">${deep.map(f=>`<span class="chip">${flag(f.c)} ${esc(f.n)}</span>`).join('')}</div>`:''}
+  <button class="btn" id="nx" style="margin-top:10px">${UC.done?'See your card':'Next prompt →'}</button></div></div></div>`;
+  const nx=$('#nx');nx.focus();nx.onclick=()=>{UC.show=null;ucDraw()};return}
+ const p=UCP[UC.ps[i]];
+ app.innerHTML=css+`<div class="col">${head}<div class="arena" id="ucbox"><div class="row" style="justify-content:space-between"><span class="dsp" style="font-size:22px">Prompt ${i+1}${N?`<span class="dim">/${N}</span>`:''}</span>${surv?'<span class="chip r">❤ 1 life</span>':''}<b class="dsp" style="font-size:24px;color:var(--volt)">${tot} pts</b></div>${ladder}
+ <div class="ucp pop">${esc(p.text)}</div><div class="tbar" id="tb" style="margin-bottom:12px"><i style="width:100%"></i></div>${acHTML('ucin','Type a fighter and pick from the list')}
+ <div class="row" style="justify-content:space-between;margin-top:12px"><div class="tiers"><span class="chip">🟥 10</span><span class="chip">🟨 25</span><span class="chip">🟩 50</span></div><b class="clock" id="qt" style="font-size:24px">${lim}</b></div></div>
+ <p class="sm dim" style="text-align:center">Divisions count where a fighter is best known. Only fighters in our list count: if a name doesn't come up, try another.</p></div>`;
+ const qEnd=Date.now()+lim*1000;let lock=false,lastS=99;
+ const answer=(f,why)=>{if(lock)return;lock=true;clearQ();let x;
+  if(!f)x={id:null,pts:0,tier:0,why};else if(!p.fn(f))x={id:f.id,pts:0,tier:0,why:"Doesn't fit"};else x={id:f.id,pts:TIER[f.f][1],tier:f.f};
+  UC.a.push(x);if((!surv&&UC.a.length>=7)||(surv&&!x.pts))UC.done=true;UC.show=x;ucSave();if(UC.done&&m==='')markPlayed();
+  if(x.pts){SFX.ok();flash(x.tier===1?'win':'ok')}else{SFX.no();flash('no')}ucDraw()};
+ acBind('ucin',f=>answer(f),{skip:f=>UC.a.some(x=>x.id===f.id),miss:()=>{toast('Not in our fighter list: try another name');shake($('#ucbox'))}});
+ QT=setInterval(()=>{const ms=qEnd-Date.now(),tb=$('#tb');if(!tb){clearQ();return}tb.firstChild.style.width=Math.max(0,ms/(lim*10))+'%';tb.classList.toggle('low',ms<6000);
+  const s=Math.max(0,Math.ceil(ms/1000)),qt=$('#qt');qt.textContent=s;qt.classList.toggle('low',ms<6000);if(ms<6000&&s!==lastS&&s>0){lastS=s;SFX.tick()}if(ms<=0)answer(null,'Time ran out')},100)}
+
+// =================== shared: categories and fights for the new games ===================
+const byName=Object.fromEntries(FX.map(f=>[f.n,f]));
+const FT=FIGHTS.map((x,i)=>({i,date:x[0],ev:x[1],W:byName[x[2]],L:byName[x[3]],how:x[4],t:Date.parse(x[0]+'T12:00:00Z')}));
+const mdate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const ddate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const CATS=(()=>{const C=[],add=(id,ty,lab,fn)=>{const m=FX.filter(fn);if(m.length>=4)C.push({id,ty,lab,fn,ids:new Set(m.map(f=>f.id))})};
+ for(const c in COUNTRIES)add('c:'+c,'country',COUNTRIES[c][0],f=>f.c===c);
+ for(const k of new Set(Object.values(COUNTRIES).map(x=>x[1])))add('k:'+k,'continent','From '+k,f=>COUNTRIES[f.c][1]===k);
+ for(const d in DIVS)add('d:'+d,'div',DIVS[d][0],f=>f.d===d);
+ add('ch','title','Held a UFC title',f=>f.ch);add('noch','title','Never held a UFC title',f=>!f.ch);add('cc','title','UFC champion right now',f=>f.cc);
+ add('b70','era','Born before 1980',f=>f.b<1980);add('b80','era','Born in the 1980s',f=>f.b>=1980&&f.b<1990);add('b90','era','Born 1990 or later',f=>f.b>=1990);
+ add('the','nick','Nickname starts with "The"',f=>f.nk&&f.nk.startsWith('The '));
+ for(const t in TEAMS)add('t:'+t,'team',TEAMS[t],f=>f.tm===t);
+ add('w','gender','Women\'s divisions',f=>DIVS[f.d][2]==='w');return C})();
+const catBy=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const catLab=c=>c.ty==='country'?`${flag(c.id.slice(2),22)} ${esc(c.lab)}`:esc(c.lab);
+const subset=(a,b)=>{for(const x of a.ids)if(!b.ids.has(x))return false;return true};
+const related=(a,b)=>subset(a,b)||subset(b,a);
+const fitsBoth=(a,b)=>FX.filter(f=>a.fn(f)&&b.fn(f));
+
+// =================== CAGE GRID ===================
+const ROWP=CATS.filter(c=>(c.ty==='country'&&c.ids.size>=8)||(c.ty==='continent'&&c.ids.size>=8)||(c.ty==='team'&&c.ids.size>=5));
+const COLP=CATS.filter(c=>['div','title','era','nick'].includes(c.ty)||c.id==='w');
+function grBuild(r){for(let k=0;k<3000;k++){const rows=shuf(ROWP,r).slice(0,3),cols=shuf(COLP,r).slice(0,3);
+  if([rows,cols].some(s=>s.some((a,i)=>s.some((b,j)=>i<j&&related(a,b)))))continue;
+  if(rows.filter(c=>c.ty==='continent').length>1||cols.filter(c=>c.ty==='div').length>2||new Set(cols.map(c=>c.ty)).size<2)continue;
+  const fits=[];let ok=true;for(const a of rows){for(const b of cols){const m=fitsBoth(a,b);if(m.length<2||!m.some(f=>f.f>=2)){ok=false;break}fits.push(m)}if(!ok)break}if(!ok)continue;
+  const used=new Set(),go=i=>{if(i===9)return true;for(const f of fits[i])if(!used.has(f.id)){used.add(f.id);if(go(i+1))return true;used.delete(f.id)}return false};if(!go(0))continue;
+  return {rows:rows.map(c=>c.id),cols:cols.map(c=>c.id)}}}
+let GR=null;
+const grScore=()=>GR.cells.reduce((t,id)=>t+(id?TIER[byId[id].f][1]:0),0);
+function grInit(mode){const daily=mode==='',seed=daily?'grid'+today():Math.random();let b=null;for(let t=0;!b;t++)b=grBuild(rng(seed+(t?':'+t:'')));const s0=0,s=daily?store.get('grid:'+today()):null;
+ GR={mode,day:today(),...b,cells:s?s.cells:Array(9).fill(null),left:s?s.left:9,done:s?s.done:false,sel:-1};GR.sel=GR.done?-1:GR.cells.indexOf(null)}
+function grSave(){if(GR.mode==='')store.set('grid:'+GR.day,{cells:GR.cells,left:GR.left,done:GR.done,score:grScore()})}
+function vGrid(mode){if(!GR||GR.mode!==mode||(mode!==''&&GR.done)||(mode===''&&GR.day!==today()))grInit(mode);grDraw()}
+function grFinish(){GR.done=true;GR.sel=-1;grSave();if(GR.mode==='')markPlayed();const sc=grScore();GR.rec=best('grid:'+GR.mode,sc);later(()=>{sc>=200?(SFX.win(),flash('win')):SFX.bell()},250)}
+function grDraw(){const m=GR.mode,R=GR.rows.map(k=>catBy[k]),C=GR.cols.map(k=>catBy[k]),sc=grScore(),filled=GR.cells.filter(Boolean).length;
+ const head=gHead('grid','Cage Grid','Fill every square with a fighter who fits its row and its column. Nine guesses, each fighter once. Deep cuts score more.',m);
+ const cell=i=>{const id=GR.cells[i],a=R[Math.floor(i/3)],b=C[i%3];
+  if(id){const f=byId[id];return `<div class="gc3 fill t${f.f}">${flag(f.c,26)}<b>${esc(f.n)}</b><i>+${TIER[f.f][1]}</i></div>`}
+  if(GR.done){const ex=fitsBoth(a,b).filter(f=>!GR.cells.includes(f.id)).sort((x,y)=>x.f-y.f)[0];return `<div class="gc3 miss"><small>Could have been</small><b>${ex?esc(ex.n):'—'}</b></div>`}
+  return `<button class="gc3${GR.sel===i?' on':''}" data-i="${i}" aria-label="${esc(a.lab)} and ${esc(b.lab)}">+</button>`};
+ let o=null,end='';if(GR.done){const rec=GR.rec||best('grid:'+m);
+  o={tag:m===''?'Cage Grid #'+dayNo():'Practice grid',pre:`<span class="mut">${filled} of 9 squares filled</span>`,big:sc,count:sc,
+   lines:`<div class="stats"><div><b>${rec.b}</b><span>${rec.nw&&sc?'new best!':'best'}</span></div><div><b>${GR.cells.filter(id=>id&&byId[id].f===1).length}</b><span>deep cuts</span></div></div>`,
+   share:`Are You Casual? · Cage Grid ${m===''?'#'+dayNo():'(practice)'}\n${[0,1,2].map(r=>[0,1,2].map(c=>{const id=GR.cells[r*3+c];return id?TIER[byId[id].f][2]:'⬜'}).join('')).join('\n')}\n${sc} pts · ${filled}/9`,
+   again:m===''?'<a class="btn g" href="#grid/practice">Practice grid</a>':'<a class="btn g" href="#" id="again">New grid</a>',onAgain:()=>{grInit(m);grDraw()}};end=resultBox(o)}
+ const sel=GR.sel>=0?[R[Math.floor(GR.sel/3)],C[GR.sel%3]]:null;
+ app.innerHTML=`<style>.g4{display:grid;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));gap:7px;margin:0 auto;max-width:640px}
+ .gh3{display:grid;place-items:center;align-content:center;text-align:center;padding:8px 6px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:13.5px;line-height:1.2;min-height:64px}.gh3 .flg{display:block;margin:0 auto 5px}
+ .gc3{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;border-radius:14px;border:1px solid var(--line);background:var(--s2);padding:6px;font-size:13px;line-height:1.15}
+ button.gc3{cursor:pointer;font:400 34px/1 var(--disp);color:var(--dim);transition:transform .12s,background .15s}button.gc3:hover{background:var(--s3);transform:scale(1.03);color:var(--ink)}button.gc3.on{box-shadow:0 0 0 3px var(--volt);color:var(--volt);background:var(--s3)}
+ .gc3.fill{animation:pop .35s both}.gc3 i{font:400 15px/1 var(--disp);color:var(--volt)}.gc3.t1{background:rgba(47,191,113,.2);border-color:var(--g)}.gc3.t2{background:rgba(232,185,58,.16);border-color:var(--y)}.gc3.t3{background:rgba(255,59,59,.15);border-color:var(--red)}
+ .gc3.miss{opacity:.6}.gc3.miss small{color:var(--dim);font-size:10.5px}
+ .gleft{display:grid;place-items:center;align-content:center;text-align:center}.gleft b{font:400 42px/1 var(--disp);color:var(--volt)}.gleft span{font-size:12px;color:var(--mut);font-weight:700}
+ .gpick{margin:14px auto 0;max-width:640px}
+ @media(max-width:560px){.g4{gap:5px}.gh3{font-size:11px;min-height:54px;padding:5px 3px}.gc3{font-size:10.5px;border-radius:10px;padding:3px}.gc3 .flg{width:18px}.gleft b{font-size:30px}.gleft span{font-size:10.5px}}</style>
+ <div class="col">${head}${GR.done?end+'<div style="height:14px"></div>':''}
+ <div class="g4" id="gbox"><div class="gleft"><b>${GR.done?sc:GR.left}</b><span>${GR.done?'points':'guesses left'}</span></div>${C.map(c=>`<div class="gh3">${catLab(c)}</div>`).join('')}
+ ${R.map((r,ri)=>`<div class="gh3">${catLab(r)}</div>${[0,1,2].map(ci=>cell(ri*3+ci)).join('')}`).join('')}</div>
+ ${GR.done?'':`<div class="gpick arena">${sel?`<p style="margin:0 0 10px;font-weight:800">${catLab(sel[0])} <span class="dim">+</span> ${catLab(sel[1])}</p>${acHTML('grin','Type a fighter who fits both')}`:'<p class="mut" style="margin:0;text-align:center">Tap an empty square.</p>'}
+ <div class="row" style="justify-content:space-between;margin-top:12px"><span class="sm dim">🟥 10 · 🟨 25 · 🟩 50, by how well known the fighter is</span><button class="btn g" id="giveup" style="min-height:38px">Give up</button></div></div>`}</div>`;
+ if(o){bindResult(o);return}
+ for(const b of app.querySelectorAll('button.gc3'))b.onclick=()=>{GR.sel=+b.dataset.i;SFX.key();grDraw()};
+ $('#giveup').onclick=()=>{grFinish();grDraw()};
+ if(sel)acBind('grin',f=>{const [a,b]=sel,ok=a.fn(f)&&b.fn(f);GR.left--;
+  if(ok){GR.cells[GR.sel]=f.id;SFX.ok();flash(f.f===1?'win':'ok');GR.sel=GR.cells.indexOf(null)}else{SFX.no();flash('no');toast(`${f.n} doesn't fit "${!a.fn(f)?a.lab:b.lab}"`)}
+  if(GR.left<=0||GR.cells.every(Boolean))grFinish();else grSave();grDraw();if(!ok)shake($('#gbox'))},
+  {skip:f=>GR.cells.includes(f.id),miss:()=>toast('Not in our fighter list: pick a name from the suggestions')})}
+
+// =================== FOUR CORNERS ===================
+const CO_EASE={div:1,country:2,title:2,era:3,nick:4,team:4},CO_COL=['#e8b93a','#2fbf71','#3d7bff','#b45cff'],CO_SQ=['🟨','🟩','🟦','🟪'];
+// groups never leave a decoy: no country, continent, division, gym, nickname style or "champion now" covers 4+ tiles unless it is exactly a group
+const CO_VIS=CATS.filter(c=>['country','continent','div','team','nick','gender'].includes(c.ty)||c.id==='cc');
+function coBuild(r){const pool=CATS.filter(c=>CO_EASE[c.ty]&&c.id!=='noch');
+ for(let k=0;k<4000;k++){const cs=shuf(pool,r).slice(0,4);
+  if(new Set(cs.map(c=>c.ty)).size<3||cs.filter(c=>c.ty==='country').length>2)continue;
+  if(cs.some((a,i)=>cs.some((b,j)=>i<j&&related(a,b))))continue;
+  const gs=[],tiles=[];
+  for(const c of cs){const ex=FX.filter(f=>c.fn(f)&&cs.every(o=>o===c||!o.fn(f))),ids=[];
+   for(const f of [...shuf(ex.filter(f=>f.f>=2),r),...shuf(ex.filter(f=>f.f<2),r)]){if(ids.length===4)break;
+    const all=tiles.concat(ids);
+    if(CO_VIS.every(v=>!v.ids.has(f.id)||((v===c||subset(c,v))?all.every(id=>!v.ids.has(id)||ids.includes(id)):all.filter(id=>v.ids.has(id)).length<3)))ids.push(f.id)}
+   if(ids.length<4)break;gs.push({c:c.id,ids});tiles.push(...ids)}
+  if(gs.length!==4)continue;const sets=gs.map(g=>g.ids.slice().sort().join());
+  if(CO_VIS.some(v=>{const m=tiles.filter(id=>v.ids.has(id));return m.length>=4&&!(m.length===4&&sets.includes(m.sort().join()))}))continue;
+  return gs.sort((a,b)=>CO_EASE[catBy[a.c].ty]-CO_EASE[catBy[b.c].ty])}}
+let CO=null;
+function coInit(mode){const daily=mode==='',seed=daily?'corners'+today():Math.random();let gs=null,r;for(let t=0;!gs;t++){r=rng(seed+(t?':'+t:''));gs=coBuild(r)}const s0=0,s=daily?store.get('corners:'+today()):null;
+ CO={mode,day:today(),gs,order:s?s.order:shuf(gs.flatMap(g=>g.ids),r),sel:[],solved:s?s.solved:[],mist:s?s.mist:0,hist:s?s.hist:[],done:s?s.done:false,won:s?s.won:false}}
+function coSave(){if(CO.mode==='')store.set('corners:'+CO.day,{order:CO.order,solved:CO.solved,mist:CO.mist,hist:CO.hist,done:CO.done,won:CO.won})}
+function vCorners(mode){if(!CO||CO.mode!==mode||(mode!==''&&CO.done)||(mode===''&&CO.day!==today()))coInit(mode);coDraw()}
+const coG=id=>CO.gs.findIndex(g=>g.ids.includes(id));
+function coSubmit(){if(CO.sel.length!==4||CO.done)return;const key=CO.sel.slice().sort().join();if(CO.hist.some(h=>h.k===key)){toast('You already tried those four');return}
+ const gi=CO.sel.map(coG),cnt={};gi.forEach(g=>cnt[g]=(cnt[g]||0)+1);CO.hist.push({k:key,g:gi});const ok=Object.keys(cnt).length===1;
+ if(ok){CO.solved.push(gi[0]);CO.sel=[];SFX.ok();flash('ok');if(CO.solved.length===4){CO.done=true;CO.won=true}}
+ else{CO.mist++;SFX.no();flash('no');if(Math.max(...Object.values(cnt))===3&&CO.mist<4)toast('One away…');if(CO.mist>=4){CO.done=true;CO.won=false}}
+ if(CO.done){if(CO.mode==='')markPlayed();else{const k='co:run',r=CO.won?store.get(k,0)+1:0;store.set(k,r);best('co:practice',r)}later(()=>{CO.won?(SFX.win(),flash('win')):SFX.bell()},300)}
+ coSave();coDraw();if(!ok)shake($('#cobox'))}
+function coDraw(){const m=CO.mode,head=gHead('corners','Four Corners','Sixteen fighters, four hidden groups of four. Find what links each group. Four mistakes and you\'re out.',m);
+ const shown=CO.done?[...CO.solved,...[0,1,2,3].filter(g=>!CO.solved.includes(g))]:CO.solved;
+ const bands=shown.map(g=>{const G=CO.gs[g];return `<div class="cob${CO.solved.includes(g)?'':' lost'} pop" style="--cc:${CO_COL[g]}"><b>${catLab(catBy[G.c])}</b><span>${G.ids.map(id=>esc(byId[id].n)).join(' · ')}</span></div>`}).join('');
+ const rest=CO.done?[]:CO.order.filter(id=>!CO.solved.includes(coG(id)));
+ let o=null,end='';if(CO.done){const run=store.get('co:run',0);
+  o={tag:CO.won?(CO.mist?`Solved with ${CO.mist} mistake${CO.mist===1?'':'s'}`:'Perfect'):'Out of mistakes',pre:CO.won?'<span class="stamp chip v" style="font-size:15px">CORNERED</span>':'<span class="stamp chip r" style="font-size:15px">TAPPED</span>',big:`${CO.solved.length}/4`,
+   lines:`<p class="mut" style="margin:0">groups found</p>${m!==''?`<div class="stats"><div><b>${run}</b><span>win streak</span></div><div><b>${best('co:practice').b}</b><span>best streak</span></div></div>`:''}`,
+   share:`Are You Casual? · Four Corners ${m===''?'#'+dayNo():'(practice)'}\n${CO.hist.map(h=>h.g.map(g=>CO_SQ[g]).join('')).join('\n')}`,
+   again:m===''?'<a class="btn g" href="#corners/practice">Practice</a>':'<a class="btn g" href="#" id="again">New puzzle</a>',onAgain:()=>{coInit(m);coDraw()}};end=resultBox(o)}
+ app.innerHTML=`<style>.cog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .cot{min-height:78px;border-radius:12px;border:0;background:var(--s3);font-weight:800;font-size:14px;line-height:1.2;padding:8px 6px;cursor:pointer;transition:transform .1s,background .12s}
+ .cot:hover{transform:translateY(-2px)}.cot.on{background:var(--ink);color:#111;transform:scale(.96)}
+ .cob{display:grid;gap:4px;justify-items:center;text-align:center;padding:12px 10px;border-radius:12px;background:var(--cc);color:#111;margin-bottom:7px;min-height:78px;align-content:center}
+ .cob b{font:400 19px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em}.cob span{font-size:13.5px;font-weight:600}.cob.lost{opacity:.62}
+ .mist{display:flex;gap:6px;align-items:center}.mist i{width:13px;height:13px;border-radius:50%;background:var(--volt)}.mist i.u{background:var(--s3)}
+ @media(max-width:560px){.cog{gap:5px}.cot{font-size:11.5px;min-height:68px;padding:6px 3px}.cob span{font-size:12px}}</style>
+ <div class="col">${head}${CO.done?end+'<div style="height:14px"></div>':''}<div id="cobox">${bands}${rest.length?`<div class="cog">${rest.map(id=>`<button class="cot${CO.sel.includes(id)?' on':''}" data-id="${id}">${esc(byId[id].n)}</button>`).join('')}</div>`:''}</div>
+ ${CO.done?'':`<div class="row" style="justify-content:space-between;margin-top:14px"><span class="mist"><span class="sm mut" style="margin-right:4px">Mistakes left</span>${[0,1,2,3].map(i=>`<i class="${i<CO.mist?'u':''}"></i>`).join('')}</span>
+ <div class="row"><button class="btn g" id="cosh">Shuffle</button><button class="btn g" id="code"${CO.sel.length?'':' disabled'}>Deselect</button><button class="btn" id="cosu"${CO.sel.length===4?'':' disabled style="opacity:.45"'}>Submit</button></div></div>
+ <p class="sm dim" style="margin-top:12px">Groups can be a country, a division, a gym, an era, a nickname style or title history. Each fighter fits exactly one group.</p>`}</div>`;
+ if(o){bindResult(o);return}
+ for(const b of app.querySelectorAll('.cot'))b.onclick=()=>{const id=b.dataset.id,i=CO.sel.indexOf(id);if(i>=0)CO.sel.splice(i,1);else if(CO.sel.length<4)CO.sel.push(id);else return;SFX.key();coDraw()};
+ $('#cosh').onclick=()=>{CO.order=shuf(CO.order,Math.random);coSave();coDraw()};$('#code').onclick=()=>{CO.sel=[];coDraw()};$('#cosu').onclick=coSubmit}
+
+// =================== FACE-OFF ===================
+let FO=null;
+const FOGAP=n=>n<4?[6,4*365]:n<10?[3,365]:n<18?[2,150]:[1,60];
+function foNext(){const n=FO.n,[ya,da]=FOGAP(n),r=FO.r;
+ if(r()<.5){const pool=FX.filter(f=>n<6?f.f>=2:true);for(let k=0;k<500;k++){const a=pick(pool,r),b=pick(pool,r);if(a!==b&&Math.abs(a.b-b.b)>=ya)return {ty:'age',q:'Who is older?',L:a,R:b,win:a.b<b.b?0:1}}}
+ for(let k=0;k<2000;k++){const a=pick(FT,r),b=pick(FT,r);if(Math.abs(a.t-b.t)>=da*864e5)return {ty:'fight',q:'Which fight happened first?',L:a,R:b,win:a.t<b.t?0:1}}}
+function foInit(mode){FO={mode,r:rng(Math.random()),n:0,score:0,phase:'intro',cur:null,rev:null,end:0}}
+function vFace(mode){if(!FO||FO.mode!==mode||FO.phase!=='intro')foInit(mode);foDraw()}
+function foFinish(){FO.phase='done';clearQ();if(T){clearInterval(T);T=null}FO.rec=best('fo:'+FO.mode,FO.score);(FO.rec.nw&&FO.score?SFX.win:SFX.bell)();if(FO.rec.nw&&FO.score)flash('win')}
+const vsCard=(side,inner,cls='')=>`<button class="vc ${side?'bc':'rc'} ${cls}" data-s="${side}"><kbd>${side?'→':'←'}</kbd>${inner}</button>`;
+function foCard(x,ty,rev){if(ty==='age')return `<span>${flag(x.c,40)}</span><b class="fc-n">${esc(x.n)}</b><span class="fc-s">${x.nk?`"${esc(x.nk)}" · `:''}${esc(DIVS[x.d][0])}</span>${rev?`<span class="fc-v pop">Born ${x.b}</span>`:''}`;
+ const [a,b]=[x.W,x.L].sort((p,q)=>p.n.localeCompare(q.n));return `<span>${flag(a.c,30)} ${flag(b.c,30)}</span><b class="fc-n">${esc(a.n)}<br><span class="dim" style="font-size:13px">vs</span><br>${esc(b.n)}</b>${rev?`<span class="fc-v pop">${mdate(x.date)}</span><span class="fc-s">${esc(x.ev)} · ${esc(x.W.n)} won</span>`:''}`}
+function foDraw(){clearQ();const m=FO.mode,timed=m==='timed',head=gHead('faceoff','Face-Off','Two fighters or two fights. Pick who is older, or which fight came first. Every round gets closer.',m);
+ if(FO.phase==='intro'){const b=best('fo:'+m).b;app.innerHTML=`<div class="col">${head}${introHTML({tag:timed?'60 seconds':'Streak',chip:timed?'v':'r',title:timed?'Beat the clock':'Keep the streak',
+  rules:timed?'60 seconds. Answer as many as you can. A wrong pick costs 5 seconds.':'10 seconds a round. One wrong pick and the streak is over. The gaps get smaller as you go.',best:b?`<div><b>${b}</b><span>best</span></div>`:''})}</div>`;
+  $('#go').onclick=()=>countdown(()=>{FO.phase='play';if(timed)FO.end=Date.now()+60000;foDraw()});return}
+ if(FO.phase==='done'){const rec=FO.rec||best('fo:'+m);const o={tag:timed?'60 seconds':'Streak',pre:`<span class="mut">${timed?'Right answers in 60 seconds':'Rounds won in a row'}</span>`,big:FO.score,count:FO.score,
+  lines:`<p class="mut" style="margin:0">${rec.nw&&FO.score?'<b style="color:var(--volt)">New best!</b>':'Best '+rec.b}</p>`,share:`Are You Casual? · Face-Off ${timed?'(60 seconds)':'(streak)'}\n${FO.score} right 🥊`,
+  again:'<a class="btn g" href="#" id="again">Go again</a>',onAgain:()=>{foInit(m);FO.phase='play';if(timed)FO.end=Date.now()+60000;foDraw()}};
+  app.innerHTML=`<div class="col">${head}${resultBox(o)}</div>`;bindResult(o);return}
+ if(!FO.cur)FO.cur=foNext();const c=FO.cur,rv=FO.rev;
+ app.innerHTML=`<div class="col">${head}<div class="arena" id="fobox"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="dsp" style="font-size:22px">Round ${FO.n+1}</span>
+ ${timed?'<span class="clock" id="clk">60</span>':'<span class="chip r">❤ 1 life</span>'}<b class="dsp" style="font-size:24px;color:var(--volt)">${FO.score}</b></div>
+ ${timed?'':'<div class="tbar" id="tb"><i style="width:100%"></i></div>'}<h2 class="pop" style="text-align:center;font-size:clamp(30px,5vw,44px);text-transform:uppercase;margin:16px 0">${c.q}</h2>
+ <div class="vs">${vsCard(0,foCard(c.L,c.ty,rv),rv?(c.win===0?'ok':rv.pick===0?'no':''):'')}<b>VS</b>${vsCard(1,foCard(c.R,c.ty,rv),rv?(c.win===1?'ok':rv.pick===1?'no':''):'')}</div>
+ <p class="sm dim" style="text-align:center;margin:12px 0 0">Arrow keys pick fastest</p></div></div>`;
+ const btns=[...app.querySelectorAll('.vc')];if(rv)btns.forEach(b=>b.disabled=true);
+ const answer=i=>{if(FO.rev||FO.phase!=='play')return;clearQ();const ok=i===c.win;FO.rev={pick:i};
+  if(ok){FO.score++;SFX.ok();flash('ok')}else{SFX.no();flash('no');if(timed)FO.end-=5000}
+  foDraw();if(ok)floatTxt(app.querySelectorAll('.vc')[i],'+1');else{shake($('#fobox'));if(timed)floatTxt($('#clk'),'−5s','var(--red)');else if(i==null)floatTxt($('#fobox'),'TIME!','var(--red)')}
+  if(!ok&&!timed){foFinish();later(foDraw,1700);return}
+  later(()=>{if(FO.phase!=='play')return;FO.n++;FO.cur=null;FO.rev=null;foDraw()},timed?700:1300)};
+ FO.answer=answer;if(rv)return;btns.forEach(b=>b.onclick=()=>answer(+b.dataset.s));
+ if(timed){let lastS=99;const upd=()=>{const ms=FO.end-Date.now(),k=$('#clk');if(k){const s=Math.max(0,Math.ceil(ms/1000));k.textContent=s;k.classList.toggle('low',ms<10000);if(ms<10000&&s!==lastS){lastS=s;SFX.tick()}}
+  if(ms<=0&&FO.phase==='play'){foFinish();foDraw()}};upd();if(!T)T=setInterval(upd,100);return}
+ const qEnd=Date.now()+10000;let lastS=99;QT=setInterval(()=>{const ms=qEnd-Date.now(),tb=$('#tb');if(!tb){clearQ();return}tb.firstChild.style.width=Math.max(0,ms/100)+'%';tb.classList.toggle('low',ms<4000);
+  const s=Math.ceil(ms/1000);if(ms<4000&&s!==lastS&&s>0){lastS=s;SFX.tick()}if(ms<=0)answer(null)},100)}
+
+// =================== TIMELINE ===================
+let TL=null;
+function tlInit(mode){const r=rng(Math.random());TL={mode,r,lives:mode==='hard'?1:3,placed:[pick(FT,r)],cur:null,score:0,phase:'intro',last:null};TL.cur=tlNext()}
+function tlNext(){const ok=FT.filter(f=>TL.placed.every(p=>Math.abs(p.t-f.t)>45*864e5));return ok.length?pick(ok,TL.r):null}
+function vTimeline(mode){if(!TL||TL.mode!==mode||TL.phase==='done')tlInit(mode);tlDraw()}
+function tlPlace(k){if(TL.phase!=='play'||!TL.cur)return;const c=TL.cur,P=TL.placed,prev=P[k-1],next=P[k],ok=(!prev||prev.t<c.t)&&(!next||c.t<next.t);
+ P.push(c);P.sort((a,b)=>a.t-b.t);TL.last={i:c.i,ok};
+ if(ok){TL.score++;SFX.ok();flash('ok')}else{TL.lives--;SFX.no();flash('no')}
+ TL.cur=TL.lives>0?tlNext():null;if(!TL.cur){TL.phase='done';TL.rec=best('tl:'+TL.mode,TL.score);later(()=>{TL.rec.nw&&TL.score?(SFX.win(),flash('win')):SFX.bell()},300)}
+ tlDraw();if(!ok)shake($('#tlbox'))}
+function tlDraw(){const m=TL.mode,head=gHead('timeline','Timeline','Put famous fights in the right place. The timeline grows with every fight you place.',m);
+ if(TL.phase==='intro'){const b=best('tl:'+m).b;app.innerHTML=`<div class="col">${head}${introHTML({tag:m==='hard'?'Hard: one life':'Classic',chip:m==='hard'?'r':'v',title:'Timeline',
+  rules:`You get one fight to start. Each new fight has to go in the right spot, earlier or later than the ones already placed. ${m==='hard'?'One wrong placement ends the run.':'Three wrong placements and you\'re out.'}`,best:b?`<div><b>${b}</b><span>best run</span></div>`:''})}</div>`;
+  $('#go').onclick=()=>countdown(()=>{TL.phase='play';tlDraw()});return}
+ const P=TL.placed,done=TL.phase==='done';
+ const item=x=>`<div class="tli${TL.last&&TL.last.i===x.i?(TL.last.ok?' good pop':' bad pop'):''}"><b class="dsp">${mdate(x.date)}</b><span><b>${esc(x.W.n)}</b> def. ${esc(x.L.n)}</span><small>${esc(x.ev)} · ${esc(x.how)}</small></div>`;
+ const slot=k=>done?'':`<button class="tls" data-k="${k}">Place it here</button>`;
+ let list='';P.forEach((x,k)=>{list+=slot(k)+item(x)});list+=slot(P.length);
+ let o=null,end='';if(done){const rec=TL.rec||best('tl:'+m);o={tag:m==='hard'?'Hard':'Classic',pre:'<span class="mut">Fights placed</span>',big:TL.score,count:TL.score,lines:`<p class="mut" style="margin:0">${rec.nw&&TL.score?'<b style="color:var(--volt)">New best!</b>':'Best '+rec.b}</p>`,
+  share:`Are You Casual? · Timeline ${m==='hard'?'(hard)':''}\n${TL.score} fights placed 📅`,again:'<a class="btn g" href="#" id="again">Go again</a>',onAgain:()=>{tlInit(m);TL.phase='play';tlDraw()}};end=resultBox(o)}
+ const c=TL.cur;
+ app.innerHTML=`<style>.tl{display:grid;gap:6px;position:relative}.tli{display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:var(--s2);border:1px solid var(--line);border-left:4px solid var(--blue)}
+ .tli .dsp{font-size:20px;color:var(--volt)}.tli small{color:var(--dim)}.tli.good{border-left-color:var(--g);background:rgba(47,191,113,.12)}.tli.bad{border-left-color:var(--red);background:rgba(255,59,59,.12)}
+ .tls{border:1px dashed #4a4a54;background:transparent;border-radius:12px;padding:9px;color:var(--mut);font-weight:700;cursor:pointer;transition:background .12s,color .12s}.tls:hover{background:rgba(212,255,58,.1);color:var(--volt);border-color:var(--volt)}
+ .tlc{position:sticky;top:70px;z-index:5;margin-bottom:12px}.hearts{letter-spacing:3px}.edge{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);text-align:center}</style>
+ <div class="col">${head}${done?end+'<div style="height:14px"></div>':''}
+ ${c&&!done?`<div class="arena tlc pop" id="tlbox"><div class="row" style="justify-content:space-between"><span class="chip v">Where does this go?</span><span class="hearts">${'❤'.repeat(TL.lives)}<span class="dim">${'❤'.repeat((m==='hard'?1:3)-TL.lives)}</span></span><b class="dsp" style="font-size:24px;color:var(--volt)">${TL.score}</b></div>
+ <p style="margin:12px 0 2px;font-size:clamp(18px,2.6vw,23px);font-weight:800">${flag(c.W.c)} ${esc(c.W.n)} <span class="dim">def.</span> ${flag(c.L.c)} ${esc(c.L.n)}</p><p class="sm mut" style="margin:0">${esc(c.how)}</p></div>`:''}
+ ${TL.last&&!TL.last.ok&&!done?'<p class="sm" style="color:#ff8f8f;text-align:center;margin:0 0 8px">Wrong spot: it has been moved to where it belongs (in red).</p>':''}
+ <div class="edge">Earlier</div><div class="tl">${list}</div><div class="edge" style="margin-top:6px">Later</div></div>`;
+ if(o){bindResult(o);return}
+ for(const b of app.querySelectorAll('.tls'))b.onclick=()=>tlPlace(+b.dataset.k)}
+
+// =================== RING NAMES ===================
+const NKP=FX.filter(f=>f.nk&&f.nk.length>2&&!norm(f.n).split(' ').some(w=>w.length>2&&norm(f.nk).split(' ').includes(w)));
+let RN=null;
+function rnBoard(){let pool=shuf(NKP.filter(f=>!RN.used.has(f.id)&&(RN.boards<2?f.f>=2:true)),RN.r);if(pool.length<5){RN.used=new Set();pool=shuf(NKP,RN.r)}
+ const b=[],seen=new Set();for(const f of pool){const k=norm(f.nk).replace(/^the /,'');if(seen.has(k))continue;seen.add(k);b.push(f.id);if(b.length===5)break}
+ b.forEach(id=>RN.used.add(id));RN.boards++;RN.L=shuf(b,RN.r);RN.R=shuf(b,RN.r);RN.got=[];RN.sel=null;RN.bad=null}
+function rnInit(){RN={r:rng(Math.random()),score:0,phase:'intro',end:0,used:new Set(),boards:0};rnBoard()}
+function vNames(){if(!RN||RN.phase!=='intro')rnInit();rnDraw()}
+function rnFinish(){RN.phase='done';if(T){clearInterval(T);T=null}RN.rec=best('rn',RN.score);(RN.rec.nw&&RN.score?SFX.win:SFX.bell)();if(RN.rec.nw&&RN.score)flash('win')}
+function rnTap(s,id){if(RN.phase!=='play'||RN.got.includes(id)||RN.bad)return;
+ if(!RN.sel||RN.sel.s===s){RN.sel={s,id};SFX.key();rnDraw();return}
+ const a=RN.sel.id,ok=a===id;RN.sel=null;
+ if(ok){RN.got.push(id);RN.score++;SFX.ok();flash('ok');rnDraw();floatTxt($('#rnclk'),'+1');
+  if(RN.got.length===5){RN.end+=3000;later(()=>{floatTxt($('#rnclk'),'+3s');SFX.bell();rnBoard();rnDraw()},420)}}
+ else{RN.end-=3000;RN.bad=[a,id];SFX.no();flash('no');rnDraw();shake($('#rnbox'));floatTxt($('#rnclk'),'−3s','var(--red)');later(()=>{RN.bad=null;rnDraw()},450)}}
+function rnDraw(){const head=gHead('names','Ring Names','Match each nickname to its fighter. 60 seconds on the clock.','');
+ if(RN.phase==='intro'){const b=best('rn').b;app.innerHTML=`<div class="col">${head}${introHTML({tag:'60 seconds',title:'Ring Names',rules:'Tap a nickname, then the fighter it belongs to. Clear all five for 3 bonus seconds. A wrong match costs 3 seconds.',best:b?`<div><b>${b}</b><span>best</span></div>`:''})}</div>`;
+  $('#go').onclick=()=>countdown(()=>{RN.phase='play';RN.end=Date.now()+60000;rnDraw()});return}
+ if(RN.phase==='done'){const rec=RN.rec||best('rn');const o={tag:'60 seconds',pre:'<span class="mut">Nicknames matched</span>',big:RN.score,count:RN.score,lines:`<p class="mut" style="margin:0">${rec.nw&&RN.score?'<b style="color:var(--volt)">New best!</b>':'Best '+rec.b}</p>`,
+  share:`Are You Casual? · Ring Names\n${RN.score} nicknames matched in 60 seconds 🏷️`,again:'<a class="btn g" href="#" id="again">Go again</a>',onAgain:()=>{rnInit();RN.phase='play';RN.end=Date.now()+60000;rnDraw()}};
+  app.innerHTML=`<div class="col">${head}${resultBox(o)}</div>`;bindResult(o);return}
+ const cls=(s,id)=>RN.got.includes(id)?' got':RN.bad&&RN.bad.includes(id)?' bad':RN.sel&&RN.sel.s===s&&RN.sel.id===id?' on':'';
+ app.innerHTML=`<style>.rn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rn>div{display:grid;gap:8px;align-content:start}
+ .rb{min-height:62px;border-radius:14px;border:1px solid var(--line);background:var(--s2);padding:10px 12px;font-weight:800;font-size:15.5px;cursor:pointer;text-align:left;display:flex;gap:8px;align-items:center;transition:transform .1s,background .12s,opacity .3s}
+ .rb:hover{transform:translateY(-2px)}.rb.nk{font-family:var(--disp);font-weight:400;font-size:20px;letter-spacing:.02em;justify-content:center;text-align:center;color:var(--volt)}
+ .rb.on{box-shadow:0 0 0 3px var(--volt);background:var(--s3)}.rb.got{background:rgba(47,191,113,.2);border-color:var(--g);opacity:.35;pointer-events:none}.rb.bad{background:rgba(255,59,59,.25);border-color:var(--red)}
+ @media(max-width:560px){.rb{font-size:13px;padding:8px;min-height:56px}.rb.nk{font-size:16px}}</style>
+ <div class="col">${head}<div class="arena" id="rnbox"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="dsp" style="font-size:22px">Board ${RN.boards}</span><span class="clock" id="rnclk">60</span><b class="dsp" style="font-size:24px;color:var(--volt)">${RN.score}</b></div>
+ <div class="tbar" id="rntb" style="margin-bottom:14px"><i style="width:100%"></i></div>
+ <div class="rn"><div>${RN.L.map(id=>`<button class="rb nk${cls('L',id)}" data-s="L" data-id="${id}">"${esc(byId[id].nk)}"</button>`).join('')}</div>
+ <div>${RN.R.map(id=>`<button class="rb${cls('R',id)}" data-s="R" data-id="${id}">${flag(byId[id].c)}<span>${esc(byId[id].n)}</span></button>`).join('')}</div></div></div></div>`;
+ for(const b of app.querySelectorAll('.rb'))b.onclick=()=>rnTap(b.dataset.s,b.dataset.id);
+ let lastS=99;const upd=()=>{const ms=RN.end-Date.now(),k=$('#rnclk'),tb=$('#rntb');if(k){const s=Math.max(0,Math.ceil(ms/1000));k.textContent=s;k.classList.toggle('low',ms<10000);if(ms<10000&&s!==lastS){lastS=s;SFX.tick()}}
+  if(tb){tb.firstChild.style.width=Math.max(0,Math.min(100,ms/600))+'%';tb.classList.toggle('low',ms<10000)}if(ms<=0&&RN.phase==='play'){rnFinish();rnDraw()}};upd();if(T)clearInterval(T);T=setInterval(upd,100)}
+
+// =================== WHO WON? ===================
+let WN=null;
+function wnInit(mode){const r=rng(Math.random());WN={mode,r,pool:shuf(FT,r),i:0,score:0,marks:[],combo:0,peak:0,phase:'intro',rev:null,side:null}}
+function vWho(mode){if(!WN||WN.mode!==mode||WN.phase!=='intro')wnInit(mode);wnDraw()}
+function wnFinish(){WN.phase='done';clearQ();const v=WN.mode==='sudden'?WN.marks.filter(Boolean).length:WN.score;WN.rec=best('ww:'+WN.mode,v);(WN.rec.nw&&v?SFX.win:SFX.bell)();if(WN.rec.nw&&v)flash('win')}
+function wnDraw(){clearQ();const m=WN.mode,sud=m==='sudden',head=gHead('whowon','Who Won?','Real fights from 2003 to 2026. You get the event, the date and the two names. Pick the winner.',m);
+ if(WN.phase==='intro'){const b=best('ww:'+m).b;app.innerHTML=`<div class="col">${head}${introHTML({tag:sud?'Sudden death':'Ten fights',chip:sud?'r':'v',title:sud?'Sudden death':'Who won?',
+  rules:sud?'Fights keep coming. One wrong pick or one timeout and you\'re done.':'Ten fights, 10 seconds each. Faster picks score more and streaks multiply your points.',best:b?`<div><b>${b}</b><span>best</span></div>`:''})}</div>`;
+  $('#go').onclick=()=>countdown(()=>{WN.phase='play';wnDraw()});return}
+ if(WN.phase==='done'){const n=WN.marks.filter(Boolean).length,rec=WN.rec||best('ww:'+m);
+  const o=sud?{tag:'Sudden death',pre:'<span class="mut">Winners picked in a row</span>',big:n,count:n,lines:`<p class="mut" style="margin:0">${rec.nw&&n?'<b style="color:var(--volt)">New best!</b>':'Best '+rec.b}</p>`,share:`Are You Casual? · Who Won? Sudden death\n${n} in a row 🏆`}
+   :{tag:'Ten fights',big:WN.score,count:WN.score,lines:`<div class="stats"><div><b>${n}/10</b><span>right</span></div><div><b>${WN.peak}</b><span>best streak</span></div><div><b>${rec.b}</b><span>${rec.nw?'new best!':'best score'}</span></div></div>`,share:`Are You Casual? · Who Won?\n${WN.marks.map(x=>x?'🟩':'🟥').join('')}\n${n}/10 · ${WN.score} pts`};
+  o.again='<a class="btn g" href="#" id="again">Go again</a>';o.onAgain=()=>{wnInit(m);WN.phase='play';wnDraw()};app.innerHTML=`<div class="col">${head}${resultBox(o)}</div>`;bindResult(o);return}
+ const x=WN.pool[WN.i%WN.pool.length];if(WN.side==null)WN.side=WN.r()<.5?0:1;const S=WN.side?[x.L,x.W]:[x.W,x.L],win=WN.side?1:0,rv=WN.rev,mult=1+.25*Math.min(WN.combo,4);
+ const card=f=>`<span>${flag(f.c,40)}</span><b class="fc-n">${esc(f.n)}</b><span class="fc-s">${f.nk?`"${esc(f.nk)}" · `:''}${esc(DIVS[f.d][0])}</span>`;
+ app.innerHTML=`<div class="col">${head}<div class="arena" id="wnbox"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="dsp" style="font-size:22px">${sud?`Fight ${WN.i+1}`:`Fight ${WN.i+1}<span class="dim">/10</span>`}</span>
+ ${WN.combo>=2&&!sud?`<span class="combo">🔥 ${WN.combo} streak · ×${mult}</span>`:sud?'<span class="chip r">❤ 1 life</span>':''}<b class="dsp" style="font-size:24px;color:var(--volt)">${sud?WN.marks.filter(Boolean).length:WN.score}</b></div>
+ <div class="tbar" id="tb"><i style="width:100%"></i></div><div style="text-align:center;margin:16px 0"><span class="chip bl">${esc(x.ev)} · ${ddate(x.date)}</span><h2 class="pop" style="font-size:clamp(30px,5vw,44px);text-transform:uppercase;margin-top:10px">Who won?</h2></div>
+ <div class="vs">${vsCard(0,card(S[0]),rv?(win===0?'ok':rv.pick===0?'no':''):'')}<b>VS</b>${vsCard(1,card(S[1]),rv?(win===1?'ok':rv.pick===1?'no':''):'')}</div>
+ ${rv?`<p class="pop" style="text-align:center;margin:14px 0 0;font-weight:700">${esc(x.W.n)} won · <span class="mut">${esc(x.how)}</span></p>`:'<p class="sm dim" style="text-align:center;margin:12px 0 0">Arrow keys pick fastest</p>'}</div></div>`;
+ const btns=[...app.querySelectorAll('.vc')];if(rv){btns.forEach(b=>b.disabled=true);return}
+ const qEnd=Date.now()+10000;let lastS=99;
+ const answer=i=>{if(WN.rev||WN.phase!=='play')return;clearQ();const ok=i===win,left=Math.max(0,Math.ceil((qEnd-Date.now())/1000));WN.rev={pick:i};WN.marks.push(ok?1:0);let pts=0;
+  if(ok){WN.combo++;WN.peak=Math.max(WN.peak,WN.combo);pts=Math.round((100+left*10)*mult);WN.score+=pts;SFX.ok();flash('ok')}else{WN.combo=0;SFX.no();flash('no')}
+  wnDraw();if(ok)floatTxt(app.querySelectorAll('.vc')[i],sud?'+1':'+'+pts);else{shake($('#wnbox'));if(i==null)floatTxt($('#wnbox'),'TIME!','var(--red)')}
+  WN.i++;if((sud&&!ok)||(!sud&&WN.i>=10)){wnFinish();later(wnDraw,2000);return}
+  later(()=>{if(WN.phase!=='play')return;WN.rev=null;WN.side=null;wnDraw()},1900)};
+ WN.answer=answer;btns.forEach(b=>b.onclick=()=>answer(+b.dataset.s));
+ QT=setInterval(()=>{const ms=qEnd-Date.now(),tb=$('#tb');if(!tb){clearQ();return}tb.firstChild.style.width=Math.max(0,ms/100)+'%';tb.classList.toggle('low',ms<4000);
+  const s=Math.ceil(ms/1000);if(ms<4000&&s!==lastS&&s>0){lastS=s;SFX.tick()}if(ms<=0)answer(null)},100)}
+
+// =================== HEAD TO HEAD (pass and play) ===================
+let HH=null;const HHR=5;
+function hhInit(){HH={names:store.get('hhn',['Red corner','Blue corner']),first:0,t:0,pts:[[],[]],phase:'setup',q:null,rev:null,used:new Set()}}
+function vH2H(){if(!HH)hhInit();if(HH.phase==='q'){if(!HH.rev)HH.pts[hhP()].push(0);HH.t++;HH.phase=HH.t>=HHR*2?'done':'pass'}hhDraw()}
+const hhP=()=>(HH.t+HH.first)%2,hhRd=()=>Math.floor(HH.t/2);
+function hhQ(lv){const x=(Math.random()<.4?genU(Math.random,lv,HH.used,true):null)||fresh(TQ.filter(t=>t.lv===lv&&!HH.used.has(t.q)),Math.random)[0]||genQ(Math.random,lv)||genQ(Math.random,2);HH.used.add(x.q);seeQ(x.q);return mkQ(x,Math.random)}
+function hhCards(){const c=[0,0],rows=[];for(let k=0;k<HHR;k++){const a=HH.pts[0][k],b=HH.pts[1][k];if(a==null||b==null)break;let s;
+  if(a>0&&b===0)s=[10,8];else if(b>0&&a===0)s=[8,10];else if(a>b)s=[10,9];else if(b>a)s=[9,10];else s=[10,10];c[0]+=s[0];c[1]+=s[1];rows.push(s)}return {c,rows}}
+function hhDraw(){clearQ();const N=HH.names,P=hhP(),col=['var(--red)','var(--blue)'];
+ const head=`<a class="back" href="#arcade">← Arcade</a><div class="gh"><h1>Head to Head</h1><p class="mut">Two players, one device. Five rounds of fight trivia, scored 10-9 like a real fight.</p></div>`;
+ const css=`<style>.hhn{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}.hhn input{border-width:2px}.corner{border-radius:22px;padding:clamp(24px,5vw,44px) 20px;text-align:center;display:grid;gap:12px;justify-items:center}
+ .corner.c0{background:radial-gradient(circle at 50% 0%,rgba(255,59,59,.5),transparent 70%),var(--s1)}.corner.c1{background:radial-gradient(circle at 50% 0%,rgba(61,123,255,.5),transparent 70%),var(--s1)}.corner h2{font-size:clamp(40px,7vw,70px);text-transform:uppercase}
+ .sc{width:100%;max-width:420px;border-collapse:collapse;font-weight:700}.sc td,.sc th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}.sc th{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+ .qb{position:relative;display:flex;gap:12px;align-items:center;min-height:58px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);text-align:left;font-weight:700;font-size:16px;cursor:pointer;width:100%}
+ .qb kbd{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--s3);font:700 12px Inter;color:var(--mut)}.qb.ok{background:rgba(47,191,113,.22);border-color:var(--g)}.qb.no{background:rgba(255,59,59,.2);border-color:var(--red)}.qb.dim{opacity:.45}</style>`;
+ const tot=p=>HH.pts[p].reduce((a,b)=>a+b,0);
+ const board=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><b style="color:#ff8f8f">${esc(N[0])} · ${tot(0)}</b><span class="chip">Round ${Math.min(hhRd()+1,HHR)} of ${HHR}</span><b style="color:#a9c4ff">${tot(1)} · ${esc(N[1])}</b></div>`;
+ if(HH.phase==='setup'){app.innerHTML=css+`<div class="col">${head}<div class="arena intro pop"><span class="chip v">Pass and play</span><h2>Name the corners</h2>
+  <div class="hhn"><input class="inp" id="n0" maxlength="16" value="${esc(N[0])}" style="border-color:var(--red)"><input class="inp" id="n1" maxlength="16" value="${esc(N[1])}" style="border-color:var(--blue)"></div>
+  <p>You take turns. Each turn is one question, 12 seconds. Questions get harder every round. Win a round 10-9, or 10-8 if you get it right and your opponent doesn't.</p><button class="btn big" id="go">Touch gloves</button></div></div>`;
+  $('#go').onclick=()=>{HH.names=[($('#n0').value.trim()||'Red corner').slice(0,16),($('#n1').value.trim()||'Blue corner').slice(0,16)];store.set('hhn',HH.names);countdown(()=>{HH.phase='pass';hhDraw()})};return}
+ if(HH.phase==='pass'){app.innerHTML=css+`<div class="col">${head}${board}<div class="corner c${P} pop"><span class="chip">Round ${hhRd()+1} · ${hhRd()<2?'Rookie':hhRd()<4?'Contender':'Champion'} question</span><h2 style="color:${col[P]}">${esc(N[P])}</h2>
+  <p class="mut" style="margin:0">Your turn. Hand over the device. No peeking from the other corner.</p><button class="btn big" id="rdy">I'm ready</button></div></div>`;
+  $('#rdy').onclick=()=>{HH.q=hhQ(hhRd()<2?1:hhRd()<4?2:3);HH.rev=null;HH.phase='q';SFX.bell();hhDraw()};return}
+ if(HH.phase==='done'){const {c,rows}=hhCards(),w=c[0]>c[1]?0:c[1]>c[0]?1:-1;
+  app.innerHTML=css+`<div class="col">${head}<div class="arena res pop"><span class="chip v">Official scorecard</span>${w<0?'<span class="stamp chip" style="font-size:15px">DRAW</span>':`<span class="stamp chip ${w?'bl':'r'}" style="font-size:15px">WINNER BY DECISION</span>`}
+  <div class="big name" style="color:${w<0?'var(--ink)':col[w]}">${w<0?'It\'s a draw':esc(N[w])}</div><p class="dsp" style="font-size:40px;margin:0">${Math.max(...c)}-${Math.min(...c)}</p>
+  <table class="sc"><tr><th>Round</th><th style="color:#ff8f8f">${esc(N[0])}</th><th style="color:#a9c4ff">${esc(N[1])}</th></tr>${rows.map((s,k)=>`<tr><td class="dim">${k+1}</td><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}<tr><td class="dim">Points</td><td>${tot(0)}</td><td>${tot(1)}</td></tr></table>
+  <div class="row" style="justify-content:center"><button class="btn" id="re">Rematch</button><button class="btn g" id="nw">New fighters</button></div></div></div>`;
+  $('#re').onclick=()=>{const f=1-HH.first,n=HH.names;hhInit();HH.names=n;HH.first=f;countdown(()=>{HH.phase='pass';hhDraw()})};$('#nw').onclick=()=>{hhInit();hhDraw()};
+  (w<0?SFX.bell:SFX.win)();if(w>=0)flash('win');return}
+ const q=HH.q,rv=HH.rev;
+ app.innerHTML=css+`<div class="col">${head}${board}<div class="arena" id="hhbox" style="box-shadow:inset 0 3px 0 ${col[P]}"><div class="row" style="justify-content:space-between"><b style="color:${col[P]}">${esc(N[P])}</b><span class="chip ${q.lv===3?'r':q.lv===2?'bl':''}">${LV[q.lv]} question</span></div>
+ <div class="tbar" id="tb" style="margin-top:12px"><i style="width:100%"></i></div><div class="pop" style="font-size:clamp(20px,2.8vw,27px);font-weight:800;line-height:1.28;margin:16px 0 18px">${esc(q.q)}</div>
+ <div style="display:grid;gap:10px">${q.o.map((o,i)=>`<button class="qb${rv?(o===q.a?' ok':i===rv.pick?' no':' dim'):''}" data-i="${i}"${rv?' disabled':''}><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div></div></div>`;
+ if(rv)return;
+ const qEnd=Date.now()+12000;let lastS=99;
+ const answer=i=>{if(HH.rev||HH.phase!=='q')return;clearQ();const ok=i!=null&&q.o[i]===q.a,left=Math.max(0,Math.ceil((qEnd-Date.now())/1000)),pts=ok?100+left*10:0;HH.pts[P].push(pts);HH.rev={pick:i};
+  ok?(SFX.ok(),flash('ok')):(SFX.no(),flash('no'));hhDraw();if(ok)floatTxt(app.querySelectorAll('.qb')[i],'+'+pts);else shake($('#hhbox'));
+  later(()=>{HH.t++;HH.phase=HH.t>=HHR*2?'done':'pass';hhDraw()},1500)};
+ HH.answer=answer;for(const b of app.querySelectorAll('.qb'))b.onclick=()=>answer(+b.dataset.i);
+ QT=setInterval(()=>{const ms=qEnd-Date.now(),tb=$('#tb');if(!tb){clearQ();return}tb.firstChild.style.width=Math.max(0,ms/120)+'%';tb.classList.toggle('low',ms<4000);
+  const s=Math.ceil(ms/1000);if(ms<4000&&s!==lastS&&s>0){lastS=s;SFX.tick()}if(ms<=0)answer(null)},100)}
+
+// keyboard for the two-card and four-option games
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const b=cur.split('/')[0];
+ const two=e.key==='ArrowLeft'||e.key==='1'?0:e.key==='ArrowRight'||e.key==='2'?1:null;
+ if(b==='faceoff'&&FO&&FO.phase==='play'&&!FO.rev&&two!=null&&FO.answer){e.preventDefault();FO.answer(two)}
+ else if(b==='whowon'&&WN&&WN.phase==='play'&&!WN.rev&&two!=null&&WN.answer){e.preventDefault();WN.answer(two)}
+ else if(b==='h2h'&&HH&&HH.phase==='q'&&!HH.rev&&/^[1-4]$/.test(e.key)&&HH.answer){e.preventDefault();HH.answer(+e.key-1)}});
+
+// =================== ARCADE ===================
+const ARC=[
+ {k:'faceoff',t:'Face-Off',d:'Who\'s older? Which fight came first? Pick fast.',c:'var(--y)'},
+ {k:'timeline',t:'Timeline',d:'Place famous fights in the right spot in history.',c:'var(--teal)'},
+ {k:'names',t:'Ring Names',d:'Match nicknames to fighters in 60 seconds.',c:'var(--g)'},
+ {k:'whowon',t:'Who Won?',d:'Real fights, 2003 to 2026. Pick the winner.',c:'var(--red)'},
+ {k:'h2h',t:'Head to Head',d:'Two players, one phone, scored 10-9.',c:'var(--violet)'}];
+const arcBest=k=>k==='h2h'?0:k==='names'?best('rn').b:best(k==='faceoff'?'fo:':k==='timeline'?'tl:':'ww:').b;
+const arcCards=()=>ARC.map(g=>{const b=arcBest(g.k);return `<a class="at" href="#${g.k}" style="--gc:${g.c}">${EMB[g.k]}<h3>${g.t}</h3><p>${g.d}</p><small>${g.k==='h2h'?'Pass and play':b?`Your best <b>${b}</b>`:'No score yet'}</small></a>`}).join('');
+function vArcade(){app.innerHTML=HOMECSS+`<a class="back" href="#home">← Today</a><div class="gh"><h1>Arcade</h1><p class="mut">No daily limit. Chase your best score.</p></div><div class="ag" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));display:grid">${arcCards()}</div>
+ <a class="ck" href="#cagekings"><span class="ico">🥊</span><div><h2>Cage Kings</h2><p>Our own 2D MMA fighting game: three rounds, strike, shoot and submit.</p></div><span class="btn g">Fight →</span></a>`}
+// =================== CAGE KINGS ===================
+function vCK(){app.innerHTML=`<style>.gf{width:100%;aspect-ratio:16/11;min-height:520px;border:0;border-radius:18px;background:#0e0d10;display:block}@media(max-width:700px){.gf{aspect-ratio:auto;height:92vh}}</style>
+ <div class="gh row" style="justify-content:space-between;align-items:end"><div><h1>Cage Kings</h1><p class="mut">Our own MMA fighting game: original fighters, three rounds, strike, shoot and submit.</p></div><a class="btn g" href="game.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+ <iframe class="gf" src="game.html" title="Cage Kings game"></iframe><p class="sm dim">Click inside the game so it gets your keyboard. On a phone, turn sideways.</p>`}
+
+route();
+}
+</script>
+</body>
+</html>

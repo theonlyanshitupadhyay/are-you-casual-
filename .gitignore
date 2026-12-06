@@ -1,0 +1,6 @@
+# Only the site itself is published. Everything below stays on this laptop.
+old-site/
+agents/
+.claude/
+README.md
+*.bak
