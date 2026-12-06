@@ -109,6 +109,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{border-top:2px solid var(--ink);color:var(--dim);font-size:13px}.foot .in{max-width:1180px;margin:auto;padding:20px max(2.5vw,12px) 40px}.foot p{margin:4px 0;max-width:100ch}
 .logo em{font-style:normal;color:var(--volt)}
+.vd{margin:2px 0 4px}.vd .stamp{font:900 clamp(22px,3vw,30px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;padding:7px 14px 6px;border:3px solid currentColor;border-radius:3px}
+.vd.top{color:var(--volt)}.vd.good{color:#8fd9a8}.vd.mid{color:var(--mut)}.vd.low{color:var(--red)}
 .how{position:relative;z-index:3;flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;background:none;color:var(--dim);font:900 17px/1 var(--disp);cursor:pointer;transition:color var(--fast),background var(--fast)}
 .how:hover{color:var(--bg);background:var(--ink);border-color:var(--ink)}.pt.main .how{color:#4a3d18}.pt.main .how:hover{background:#14110c;color:var(--volt);border-color:#14110c}
 .at .how{position:absolute;top:12px;right:12px}.at .go{position:absolute;inset:0;z-index:1}
@@ -213,7 +215,25 @@ function countdown(cb){const o=document.createElement('div');o.id='cdown';o.clas
 function copyShare(text){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Result copied: paste it anywhere'),()=>toast('Copy blocked: select the text and copy it'));else toast('Select the text and copy it')}
 function nextDaily(){if(!DAILYK.includes(cur))return '';const n=GAMES.find(g=>g.k!==cur&&!dailyStatus(g.k));
  return n?`<a class="btn nx" href="#${n.k}" style="--gc:${n.c}">Next daily: ${esc(n.t)} →</a>`:'<a class="btn nx" href="#home">All six done ✓ Back to Today</a>'}
-function resultBox(o){return `<div class="arena res pop"><span class="chip v">${esc(o.tag)}</span>${o.pre||''}<div class="big${o.name?' name':''}" id="bignum">${o.big}</div>${o.lines||''}${o.share?`<pre class="share">${esc(o.share)}</pre>`:''}<div class="row" style="justify-content:center">${o.share?`<button class="btn${DAILYK.includes(cur)?' g':''}" id="sharebtn">Copy result</button>`:''}${o.again||''}</div>${nextDaily()}</div>`}
+// how well the game on the result screen went, 0..1, read from the game's own state (null: no verdict)
+function rateNow(){const [b,m='']=cur.split('/'),f=(x,t)=>Math.min(1,x/t);try{
+ if(b==='iq'){const n=IQ.marks.filter(Boolean).length;return m==='sudden'?f(n,12):m==='blitz'?f(n,14):IQ.marks.length?n/IQ.marks.length:null}
+ if(b==='six')return SIX.won?(SIX.g.length<=2?1:SIX.g.length<=4?.85:.65):0;
+ if(b==='mystery')return MY.won?(MY.g.length<=3?1:MY.g.length<=5?.85:.65):0;
+ if(b==='undercard'){const a=UC.a;if(!a.length)return 0;const ok=a.filter(x=>x.pts>0).length;return m==='survival'?f(ok,10):.7*ok/a.length+.3*a.reduce((t,x)=>t+x.pts,0)/(a.length*50)}
+ if(b==='grid')return GR.cells.filter(Boolean).length/9;
+ if(b==='corners')return CO.won?(CO.mist===0?1:CO.mist===1?.85:.65):.15;
+ if(b==='faceoff')return f(FO.score,m==='timed'?15:12);
+ if(b==='timeline')return f(TL.score,10);
+ if(b==='names')return f(RN.score,15);
+ if(b==='whowon'){const n=WN.marks.filter(Boolean).length;return m==='sudden'?f(n,8):n/10}}catch(e){}return null}
+const VERDICT=[[.9,'top',['You have ball knowledge.','Certified ball knowledge.','Ball knowledge confirmed.']],
+ [.65,'good',['Solid ball knowledge.','Real fan. You know ball.','Not a casual.']],
+ [.35,'mid',['Some ball knowledge. Keep studying.','Half fan, half casual.','Getting there. Watch more tape.']],
+ [0,'low',['No ball knowledge. Casual detected.','Casual behaviour.','Back to the prelims.']]];
+function verdictOf(o){const r=rateNow();if(r==null)return null;const [,tier,lines]=VERDICT.find(v=>r>=v[0]);return {tier,line:lines[hsh(cur+'|'+o.big)%lines.length]}}
+function resultBox(o){const v=verdictOf(o);if(v&&o.share)o.share+=`\nVerdict: ${v.line}`;
+ return `<div class="arena res pop"><span class="chip v">${esc(o.tag)}</span>${v?`<div class="vd ${v.tier}"><span class="stamp">${esc(v.line)}</span></div>`:''}${o.pre||''}<div class="big${o.name?' name':''}" id="bignum">${o.big}</div>${o.lines||''}${o.share?`<pre class="share">${esc(o.share)}</pre>`:''}<div class="row" style="justify-content:center">${o.share?`<button class="btn${DAILYK.includes(cur)?' g':''}" id="sharebtn">Copy result</button>`:''}${o.again||''}</div>${nextDaily()}</div>`}
 function bindResult(o){const b=$('#sharebtn');if(b)b.onclick=()=>copyShare(o.share);if(o.count!=null)countUp($('#bignum'),o.count);const ag=$('#again');if(ag&&o.onAgain)ag.onclick=e=>{e.preventDefault();o.onAgain()}}
 
 // Fight Week runs for the 7 days before the event, fight day, and the day after (UTC)
