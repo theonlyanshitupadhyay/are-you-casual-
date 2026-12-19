@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Edit by hand only if you also run the validator:
 //   node agents/validate.js data/fightweek.js
 window.FIGHTWEEK = {
-  "updated": "2026-12-14",
+  "updated": "2026-12-19",
   "event": "UFC Fight Night: Rodríguez vs. Garcia",
   "short": "UFC Dallas",
   "date": "2027-01-16",
@@ -10,17 +10,17 @@ window.FIGHTWEEK = {
   "fights": [
     {"a": "Yair Rodríguez", "b": "Steve Garcia", "div": "FW", "slot": "main", "note": "Moved from UFC 335"},
     {"a": "Daniel Rodriguez", "b": "Roberto Soldić", "div": "WW", "slot": "main", "note": "Co-main, moved from UFC 336"},
-    {"a": "Geoff Neal", "b": "Chris Curtis", "div": "WW", "slot": "prelim"},
-    {"a": "Chidi Njokuani", "b": "Ignacio Bahamondes", "div": "WW", "slot": "prelim"},
-    {"a": "Ryan Spann", "b": "Louie Sutherland", "div": "HW", "slot": "prelim"},
-    {"a": "Kennedy Nzechukwu", "b": "Elisha Ellison", "div": "HW", "slot": "prelim"},
-    {"a": "Gilbert Urbina", "b": "Robert Valentin", "div": "MW", "slot": "prelim"},
-    {"a": "Alden Coria", "b": "Michael Aljarouj", "div": "FLY", "slot": "prelim"},
-    {"a": "Diego Ferreira", "b": "MarQuel Mederos", "div": "LW", "slot": "prelim"},
-    {"a": "Magomed Zaynukov", "b": "Piero Guaylupo", "div": "LW", "slot": "prelim"},
-    {"a": "John Garza", "b": "Toshiomi Kazama", "div": "BW", "slot": "prelim"},
+    {"a": "Chidi Njokuani", "b": "Ignacio Bahamondes", "div": "WW", "slot": "main"},
+    {"a": "Geoff Neal", "b": "Chris Curtis", "div": "WW", "slot": "main"},
+    {"a": "Diego Ferreira", "b": "MarQuel Mederos", "div": "LW", "slot": "main"},
+    {"a": "Magomed Zaynukov", "b": "Piero Guaylupo", "div": "LW", "slot": "main"},
     {"a": "Steven Asplund", "b": "Gokhan Saricam", "div": "HW", "slot": "prelim"},
-    {"a": "Sam Hughes", "b": "Karolina Kowalkiewicz", "div": "WSW", "slot": "prelim"}
+    {"a": "Gilbert Urbina", "b": "Robert Valentin", "div": "MW", "slot": "prelim"},
+    {"a": "Ryan Spann", "b": "Louie Sutherland", "div": "HW", "slot": "prelim"},
+    {"a": "Alden Coria", "b": "Michael Aljarouj", "div": "FLY", "slot": "prelim"},
+    {"a": "Kennedy Nzechukwu", "b": "Elisha Ellison", "div": "HW", "slot": "prelim"},
+    {"a": "Sam Hughes", "b": "Karolina Kowalkiewicz", "div": "WSW", "slot": "prelim"},
+    {"a": "John Garza", "b": "Toshiomi Kazama", "div": "BW", "slot": "prelim"}
   ],
   "fighters": [
     {"n": "Daniel Rodriguez", "c": "US", "d": "WW", "b": 1986, "nk": "D-Rod", "f": 1},

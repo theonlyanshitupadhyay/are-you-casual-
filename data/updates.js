@@ -2,10 +2,15 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-14",
+  "updated": "2026-12-19",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 1, "q": "Who has the UFC booked to challenge Sean Strickland for the middleweight title at UFC 337?", "a": "Nassourdine Imavov", "w": ["Khamzat Chimaev", "Dricus du Plessis", "Caio Borralho"], "added": "2026-12-19", "src": "https://next-fight.com/en/news/sean-strickland-nassourdine-imavov-ufc-337-middleweight-title-official"},
+    {"lv": 2, "q": "In which city will Strickland vs. Imavov 2 headline UFC 337 in February 2027?", "a": "Orlando", "w": ["Las Vegas", "Miami", "Houston"], "added": "2026-12-19", "src": "https://middleeasy.com/mma-news/sean-strickland-nassourdine-imavov-ufc337-title-rematch/"},
+    {"lv": 3, "q": "Sean Strickland's first win over Nassourdine Imavov, in January 2023, was fought at which weight class?", "a": "Light heavyweight", "w": ["Middleweight", "Welterweight", "Heavyweight"], "added": "2026-12-19", "src": "https://en.wikipedia.org/wiki/UFC_Fight_Night:_Strickland_vs._Imavov"},
+    {"lv": 2, "q": "Jorge Masvidal is coming out of retirement to face which fighter in the UFC 337 co-main event?", "a": "Mike Perry", "w": ["Nate Diaz", "Colby Covington", "Gilbert Burns"], "added": "2026-12-19", "src": "https://cagesidepress.com/2026/12/13/mike-perry-books-jorge-masvidal-at-ufc-337/"},
+    {"lv": 3, "q": "In which year did Jorge Masvidal first announce the MMA retirement he is now ending at UFC 337?", "a": "2023", "w": ["2021", "2022", "2024"], "added": "2026-12-19", "src": "https://mmasucka.com/news/jorge-masvidal-vs-mike-perry-confirmed-for-ufc-337-co-main-event-as-both-make-their-ufc-return/"},
     {"lv": 1, "q": "Who took the BMF title from Charles Oliveira in the UFC 335 main event?", "a": "Diego Lopes", "w": ["Max Holloway", "Paddy Pimblett", "Dan Hooker"], "added": "2026-12-14", "src": "https://www.ufc.com/event/ufc-335"},
     {"lv": 2, "q": "How long did it take Diego Lopes to knock out Charles Oliveira at UFC 335?", "a": "58 seconds", "w": ["13 seconds", "1 minute 32 seconds", "2 minutes 41 seconds"], "added": "2026-12-14", "src": "https://combatpress.com/2026/12/ufc-335-oliveira-vs-lopes-results/"},
     {"lv": 2, "q": "Alex Pereira earned his first heavyweight win at UFC 335 by knocking out which fighter?", "a": "Sergei Pavlovich", "w": ["Curtis Blaydes", "Jailton Almeida", "Josh Hokit"], "added": "2026-12-14", "src": "https://www.ufc.com/event/ufc-335"},
