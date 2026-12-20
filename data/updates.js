@@ -2,10 +2,17 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "In which Japanese city will the UFC stage its first Japan event since 2017, in March 2027?", "a": "Nagoya", "w": ["Tokyo", "Osaka", "Saitama"], "added": "2026-12-20", "src": "https://cagesidepress.com/2026/12/13/ufc-nagoya-first-japanese-show-decade/"},
+    {"lv": 3, "q": "From 2027, ROAD TO UFC drops its tournament brackets for a one-night format modelled on which series?", "a": "Dana White's Contender Series", "w": ["The Ultimate Fighter", "Lookin' for a Fight", "Power Slap"], "added": "2026-12-20", "src": "https://middleeasy.com/mma-news/ufc-japan-nagoya-march-2027-road-to-ufc-format/"},
+    {"lv": 2, "q": "After the UFC fixed an error in its Meta rankings, which lightweight spot did Diego Lopes end up in?", "a": "No. 4", "w": ["No. 1", "No. 2", "No. 7"], "added": "2026-12-20", "src": "https://sports.yahoo.com/mma/articles/ufc-meta-ai-rankings-had-050455909.html"},
+    {"lv": 3, "q": "Why did the UFC's Meta rankings briefly put Diego Lopes at No. 1 at lightweight after UFC 335?", "a": "The BMF belt was treated like a division title", "w": ["He was named interim champion", "Charles Oliveira's ranking was removed", "Justin Gaethje vacated the title"], "added": "2026-12-20", "src": "https://www.fightsports.tv/meta-ufc-lightweight-rankings-corrected-diego-lopes-placed-at-number-4/"},
+    {"lv": 2, "q": "Which London venue will host the UFC's return to the city on March 20, 2027?", "a": "The O2 Arena", "w": ["Wembley Stadium", "Tottenham Hotspur Stadium", "OVO Arena Wembley"], "added": "2026-12-20", "src": "https://cagesidepress.com/2026/12/16/ufc-returns-to-londons-o2-arena-on-march-20-2027/"},
+    {"lv": 2, "q": "Caio Borralho has been booked against which middleweight on the UFC 337 card in Orlando?", "a": "Gregory Rodrigues", "w": ["Paulo Costa", "Brendan Allen", "Anthony Hernandez"], "added": "2026-12-20", "src": "https://www.ufc.com/news/ufc-returns-orlando-action-packed-card"},
+    {"lv": 3, "q": "Who will Rob Font face in a bantamweight bout at UFC 337?", "a": "Charles Jourdain", "w": ["Cody Garbrandt", "Song Yadong", "Marlon Vera"], "added": "2026-12-20", "src": "https://www.ufc.com/news/ufc-returns-orlando-action-packed-card"},
     {"lv": 1, "q": "Who has the UFC booked to challenge Sean Strickland for the middleweight title at UFC 337?", "a": "Nassourdine Imavov", "w": ["Khamzat Chimaev", "Dricus du Plessis", "Caio Borralho"], "added": "2026-12-19", "src": "https://next-fight.com/en/news/sean-strickland-nassourdine-imavov-ufc-337-middleweight-title-official"},
     {"lv": 2, "q": "In which city will Strickland vs. Imavov 2 headline UFC 337 in February 2027?", "a": "Orlando", "w": ["Las Vegas", "Miami", "Houston"], "added": "2026-12-19", "src": "https://middleeasy.com/mma-news/sean-strickland-nassourdine-imavov-ufc337-title-rematch/"},
     {"lv": 3, "q": "Sean Strickland's first win over Nassourdine Imavov, in January 2023, was fought at which weight class?", "a": "Light heavyweight", "w": ["Middleweight", "Welterweight", "Heavyweight"], "added": "2026-12-19", "src": "https://en.wikipedia.org/wiki/UFC_Fight_Night:_Strickland_vs._Imavov"},
