@@ -2,10 +2,19 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "Former strawweight champion Jéssica Andrade has been booked for UFC 337 against which TUF 34 winner?", "a": "Tina Black", "w": ["Angela Hill", "Lupita Godinez", "Amanda Lemos"], "added": "2026-12-22", "src": "https://cagesidepress.com/2026/12/21/jessica-andrade-tina-black-officially-confirmed-ufc-337/"},
+    {"lv": 3, "q": "How many fights in a row has Jéssica Andrade lost going into her UFC 337 bout?", "a": "Three", "w": ["Two", "Four", "Five"], "added": "2026-12-22", "src": "https://agentmma.com/news/93858-tina-black-vs-jessica-andrade-verbally-agreed-for-ufc-orlando-on-feb-20"},
+    {"lv": 2, "q": "Alexa Grasso's finish that several outlets named 2026 Knockout of the Year came against which fighter?", "a": "Maycee Barber", "w": ["Manon Fiorot", "Erin Blanchfield", "Rose Namajunas"], "added": "2026-12-22", "src": "https://www.cbssports.com/ufc/news/maycee-barber-knockout-ufc-seattle-alexa-grasso-statement/"},
+    {"lv": 3, "q": "Damian Pinas, named UFC.com's top newcomer of 2026, scored his fourth finish of the year at UFC 335 against which debutant?", "a": "Chris Ewert", "w": ["Wes Schultz", "Andrey Pulyaev", "Cesar Almeida"], "added": "2026-12-22", "src": "https://www.ufc.com/news/newcomers-ufccom-2026-awards"},
+    {"lv": 2, "q": "Which Kazakh city will host the UFC's first event in Kazakhstan, planned for 2027?", "a": "Almaty", "w": ["Astana", "Shymkent", "Karaganda"], "added": "2026-12-21", "src": "https://cagesidepress.com/2026/12/14/ufc-zuffa-boxing-debut-kazakhstan-in-2027/"},
+    {"lv": 2, "q": "Carlos Prates will fight which unbeaten welterweight for the interim title at UFC 336 in Toronto?", "a": "Michael Morales", "w": ["Ian Machado Garry", "Shavkat Rakhmonov", "Jack Della Maddalena"], "added": "2026-12-21", "src": "https://mmasucka.com/news/carlos-prates-vs-michael-morales-set-for-interim-welterweight-title-fight-at-ufc-336/"},
+    {"lv": 3, "q": "Olympic wrestling champion Gable Steveson is booked to face which heavyweight at UFC 336?", "a": "Terrance Chatman", "w": ["Josh Hokit", "Valter Walker", "Tallison Teixeira"], "added": "2026-12-21", "src": "https://sports.yahoo.com/mma/articles/ufc-336-main-card-announced-010000751.html"},
+    {"lv": 3, "q": "Vicente Luque has been matched with which Polish middleweight for UFC Cleveland in February 2027?", "a": "Michal Oleksiejczuk", "w": ["Mateusz Gamrot", "Marcin Tybura", "Jan Błachowicz"], "added": "2026-12-21", "src": "https://sports.yahoo.com/mma/articles/vicente-luque-vs-michal-oleksiejczuk-210104327.html"},
+    {"lv": 2, "q": "Bo Nickal's first UFC main event is set for February 2027 in which city?", "a": "Cleveland", "w": ["Pittsburgh", "Philadelphia", "Columbus"], "added": "2026-12-21", "src": "https://heavy.com/sports/ufc/bo-nickal-joe-pyfer-ufc-cleveland/"},
     {"lv": 2, "q": "In which Japanese city will the UFC stage its first Japan event since 2017, in March 2027?", "a": "Nagoya", "w": ["Tokyo", "Osaka", "Saitama"], "added": "2026-12-20", "src": "https://cagesidepress.com/2026/12/13/ufc-nagoya-first-japanese-show-decade/"},
     {"lv": 3, "q": "From 2027, ROAD TO UFC drops its tournament brackets for a one-night format modelled on which series?", "a": "Dana White's Contender Series", "w": ["The Ultimate Fighter", "Lookin' for a Fight", "Power Slap"], "added": "2026-12-20", "src": "https://middleeasy.com/mma-news/ufc-japan-nagoya-march-2027-road-to-ufc-format/"},
     {"lv": 2, "q": "After the UFC fixed an error in its Meta rankings, which lightweight spot did Diego Lopes end up in?", "a": "No. 4", "w": ["No. 1", "No. 2", "No. 7"], "added": "2026-12-20", "src": "https://sports.yahoo.com/mma/articles/ufc-meta-ai-rankings-had-050455909.html"},

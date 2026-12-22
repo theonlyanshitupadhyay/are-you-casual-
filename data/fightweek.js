@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Edit by hand only if you also run the validator:
 //   node agents/validate.js data/fightweek.js
 window.FIGHTWEEK = {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "event": "UFC Fight Night: Rodríguez vs. Garcia",
   "short": "UFC Dallas",
   "date": "2027-01-16",
