@@ -2,10 +2,14 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "Merab Dvalishvili says the UFC has told him his next opponent will be which bantamweight?", "a": "Song Yadong", "w": ["Umar Nurmagomedov", "Sean O'Malley", "Cory Sandhagen"], "added": "2026-12-24", "src": "https://www.sherdog.com/news/news/Merab-Dvalishvili-says-UFC-considering-Yadong-Song-fight-in-China-204098"},
+    {"lv": 3, "q": "Dustin Poirier traces the lasting brain damage he revealed this week to his 2017 UFC 211 bout with which fighter?", "a": "Eddie Alvarez", "w": ["Justin Gaethje", "Jim Miller", "Dan Hooker"], "added": "2026-12-24", "src": "https://sports.yahoo.com/mma/articles/retired-ufc-fighter-dustin-poirier-112425783.html"},
+    {"lv": 2, "q": "Who will Yair Rodriguez face in the UFC Dallas main event on January 16, 2027?", "a": "Steve Garcia", "w": ["Movsar Evloev", "Arnold Allen", "Lerone Murphy"], "added": "2026-12-24", "src": "https://www.ufc.com/news/action-packed-main-event-yair-rodriguez-vs-steve-garcia-headlines-ufc-return-to-dallas-texas"},
+    {"lv": 3, "q": "Sean Brady vs. Gabriel Bonfim, the first Meta APEX main event of 2027, was first booked for which month before Brady got hurt?", "a": "November 2026", "w": ["September 2026", "October 2026", "December 2026"], "added": "2026-12-24", "src": "https://www.ufc.com/news/exciting-welterweight-tilt-between-5-sean-brady-and-6-gabriel-bonfim-headlines-first-meta-apex"},
     {"lv": 2, "q": "Former strawweight champion Jéssica Andrade has been booked for UFC 337 against which TUF 34 winner?", "a": "Tina Black", "w": ["Angela Hill", "Lupita Godinez", "Amanda Lemos"], "added": "2026-12-22", "src": "https://cagesidepress.com/2026/12/21/jessica-andrade-tina-black-officially-confirmed-ufc-337/"},
     {"lv": 3, "q": "How many fights in a row has Jéssica Andrade lost going into her UFC 337 bout?", "a": "Three", "w": ["Two", "Four", "Five"], "added": "2026-12-22", "src": "https://agentmma.com/news/93858-tina-black-vs-jessica-andrade-verbally-agreed-for-ufc-orlando-on-feb-20"},
     {"lv": 2, "q": "Alexa Grasso's finish that several outlets named 2026 Knockout of the Year came against which fighter?", "a": "Maycee Barber", "w": ["Manon Fiorot", "Erin Blanchfield", "Rose Namajunas"], "added": "2026-12-22", "src": "https://www.cbssports.com/ufc/news/maycee-barber-knockout-ufc-seattle-alexa-grasso-statement/"},
