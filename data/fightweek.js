@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Edit by hand only if you also run the validator:
 //   node agents/validate.js data/fightweek.js
 window.FIGHTWEEK = {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "event": "UFC Fight Night: Rodríguez vs. Garcia",
   "short": "UFC Dallas",
   "date": "2027-01-16",
@@ -15,7 +15,6 @@ window.FIGHTWEEK = {
     {"a": "Diego Ferreira", "b": "MarQuel Mederos", "div": "LW", "slot": "main"},
     {"a": "Magomed Zaynukov", "b": "Piero Guaylupo", "div": "LW", "slot": "main"},
     {"a": "Steven Asplund", "b": "Gokhan Saricam", "div": "HW", "slot": "prelim"},
-    {"a": "Gilbert Urbina", "b": "Robert Valentin", "div": "MW", "slot": "prelim"},
     {"a": "Ryan Spann", "b": "Louie Sutherland", "div": "HW", "slot": "prelim"},
     {"a": "Alden Coria", "b": "Michael Aljarouj", "div": "FLY", "slot": "prelim"},
     {"a": "Kennedy Nzechukwu", "b": "Elisha Ellison", "div": "HW", "slot": "prelim"},
@@ -45,7 +44,8 @@ window.FIGHTWEEK = {
     {"lv": 3, "q": "Which former UFC and WEC fighter is Chidi Njokuani's older brother?", "a": "Anthony Njokuani", "w": ["Kennedy Nzechukwu", "Kamaru Usman", "Sodiq Yusuff"], "added": "2026-12-14", "src": "https://en.wikipedia.org/wiki/Chidi_Njokuani"},
     {"lv": 3, "q": "Magomed Zaynukov won his UFC debut in July 2026 against which fellow newcomer?", "a": "Damian Rzepecki", "w": ["Mateusz Rębecki", "Bolaji Oki", "Chris Padilla"], "added": "2026-12-14", "src": "https://cagesidepress.com/2026/07/25/chanco-debuts-magomed-zaynukov-beats-damian-rzepecki-at-ufc-abu-dhabi/"},
     {"lv": 2, "q": "Which country does UFC newcomer Piero Guaylupo come from?", "a": "Peru", "w": ["Chile", "Ecuador", "Colombia"], "added": "2026-12-14", "src": "https://www.sherdog.com/news/news/UFC-adds-six-fights-to-2027-Dallas-card-including-Magomed-Zaynukov-203700"},
-    {"lv": 2, "q": "Karolina Kowalkiewicz's opponent Sam Hughes is based in which city?", "a": "Dallas", "w": ["Houston", "Denver", "Albuquerque"], "added": "2026-12-14", "src": "https://www.sherdog.com/news/news/UFC-adds-six-fights-to-2027-Dallas-card-including-Magomed-Zaynukov-203700"}
+    {"lv": 2, "q": "Karolina Kowalkiewicz's opponent Sam Hughes is based in which city?", "a": "Dallas", "w": ["Houston", "Denver", "Albuquerque"], "added": "2026-12-14", "src": "https://www.sherdog.com/news/news/UFC-adds-six-fights-to-2027-Dallas-card-including-Magomed-Zaynukov-203700"},
+    {"lv": 3, "q": "Which middleweight pulled out of his Dallas bout with Robert Valentin after hurting himself in grappling training?", "a": "Gilbert Urbina", "w": ["Jackson McVey", "Duško Todorović", "Vlasto Čepo"], "added": "2026-12-26", "src": "https://mmasucka.com/news/gilbert-urbina-withdraws-from-ufc-dallas-fight-vs-robert-valentin/"}
   ],
   "sources": [
     "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
@@ -55,6 +55,7 @@ window.FIGHTWEEK = {
     "https://en.wikipedia.org/wiki/List_of_UFC_events",
     "https://agentmma.com/news/92547-roberto-soldi-not-fighting-at-ufc-336-moves-to-ufc-dallas",
     "https://mmasucka.com/news/ufc-330-joel-alvarez-vs-chidi-njokuani-set-after-geoff-neal-injury/",
-    "https://cagesidepress.com/2026/07/25/chanco-debuts-magomed-zaynukov-beats-damian-rzepecki-at-ufc-abu-dhabi/"
+    "https://cagesidepress.com/2026/07/25/chanco-debuts-magomed-zaynukov-beats-damian-rzepecki-at-ufc-abu-dhabi/",
+    "https://mmasucka.com/news/gilbert-urbina-withdraws-from-ufc-dallas-fight-vs-robert-valentin/"
   ]
 };

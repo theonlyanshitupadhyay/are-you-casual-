@@ -2,10 +2,15 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "Deiveson Figueiredo says he will meet which longtime rival in a grappling match at UFC BJJ 15 on January 21?", "a": "Brandon Moreno", "w": ["Alexandre Pantoja", "Brandon Royval", "Askar Askarov"], "added": "2026-12-26", "src": "https://www.sherdog.com/news/news/Deiveson-Figueiredo-says-hell-face-Brandon-Moreno-at-UFC-BJJ-on-Jan-21-204092"},
+    {"lv": 3, "q": "How many MMA fights have Deiveson Figueiredo and Brandon Moreno had before their planned UFC BJJ grappling match?", "a": "Four", "w": ["Two", "Three", "Five"], "added": "2026-12-26", "src": "https://bloodyelbow.com/2026/12/21/deiveson-figueiredo-announces-unprecedented-fifth-meeting-with-brandon-moreno-at-ufc-bjj-15/"},
+    {"lv": 2, "q": "Who did Sherdog name its 2026 Female Fighter of the Year?", "a": "Natalia Silva", "w": ["Kayla Harrison", "Alexa Grasso", "Jena Bishop"], "added": "2026-12-26", "src": "https://www.sherdog.com/news/articles/Sherdogs-2026-Female-Fighter-of-the-Year-204095"},
+    {"lv": 3, "q": "Gilbert Urbina's shoulder and elbow injuries forced him out of a UFC Dallas bout against which middleweight?", "a": "Robert Valentin", "w": ["Cody Brundage", "Andre Petroski", "Jacob Malkoun"], "added": "2026-12-26", "src": "https://mmasucka.com/news/gilbert-urbina-withdraws-from-ufc-dallas-fight-vs-robert-valentin/"},
+    {"lv": 3, "q": "Michal Oleksiejczuk complained that his brother Cezary is billed above him at UFC Cleveland. Who is Cezary fighting?", "a": "Ryan Loder", "w": ["Vicente Luque", "Joe Pyfer", "Bo Nickal"], "added": "2026-12-26", "src": "https://middleeasy.com/mma-news/michal-oleksiejczuk-cezary-ufc-cleveland-billing-response/"},
     {"lv": 2, "q": "Merab Dvalishvili says the UFC has told him his next opponent will be which bantamweight?", "a": "Song Yadong", "w": ["Umar Nurmagomedov", "Sean O'Malley", "Cory Sandhagen"], "added": "2026-12-24", "src": "https://www.sherdog.com/news/news/Merab-Dvalishvili-says-UFC-considering-Yadong-Song-fight-in-China-204098"},
     {"lv": 3, "q": "Dustin Poirier traces the lasting brain damage he revealed this week to his 2017 UFC 211 bout with which fighter?", "a": "Eddie Alvarez", "w": ["Justin Gaethje", "Jim Miller", "Dan Hooker"], "added": "2026-12-24", "src": "https://sports.yahoo.com/mma/articles/retired-ufc-fighter-dustin-poirier-112425783.html"},
     {"lv": 2, "q": "Who will Yair Rodriguez face in the UFC Dallas main event on January 16, 2027?", "a": "Steve Garcia", "w": ["Movsar Evloev", "Arnold Allen", "Lerone Murphy"], "added": "2026-12-24", "src": "https://www.ufc.com/news/action-packed-main-event-yair-rodriguez-vs-steve-garcia-headlines-ufc-return-to-dallas-texas"},
