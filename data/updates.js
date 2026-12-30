@@ -2,10 +2,15 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "Who will Rafael Fiziev face in the UFC Vegas 126 main event on February 27, 2027?", "a": "Esteban Ribovics", "w": ["Mateusz Gamrot", "Renato Moicano", "Beneil Dariush"], "added": "2026-12-30", "src": "https://sports.yahoo.com/mma/articles/rafael-fiziev-vs-esteban-ribovics-204833181.html"},
+    {"lv": 3, "q": "Which lightweight did Rafael Fiziev knock out at UFC Baku in June 2026?", "a": "Manuel Torres", "w": ["Grant Dawson", "Jalin Turner", "Chris Duncan"], "added": "2026-12-30", "src": "https://boxingnews.com/news/rafael-fiziev-esteban-ribovics-ufc-vegas-126"},
+    {"lv": 3, "q": "Esteban Ribovics, Fiziev's next opponent, suffered his April 2026 loss against which fighter?", "a": "Mateusz Gamrot", "w": ["Renato Moicano", "Grant Dawson", "Jalin Turner"], "added": "2026-12-30", "src": "https://sports.yahoo.com/mma/articles/rafael-fiziev-vs-esteban-ribovics-204833181.html"},
+    {"lv": 2, "q": "Curtis Blaydes has been booked against which former Bellator heavyweight at UFC Vegas 125 on January 23?", "a": "Tyrell Fortune", "w": ["Valter Walker", "Tallison Teixeira", "Mohammed Usman"], "added": "2026-12-30", "src": "https://cagesidepress.com/2026/12/26/curtis-blaydes-tyrell-fortune-announced-ufc-vegas-125/"},
+    {"lv": 3, "q": "Tyrell Fortune, Curtis Blaydes' next opponent, won his UFC debut against which veteran?", "a": "Marcin Tybura", "w": ["Derrick Lewis", "Serghei Spivac", "Jairzinho Rozenstruik"], "added": "2026-12-30", "src": "https://www.lowkickmma.com/curtis-blaydes-tyrell-fortune-ufc-vegas-125/"},
     {"lv": 2, "q": "Deiveson Figueiredo says he will meet which longtime rival in a grappling match at UFC BJJ 15 on January 21?", "a": "Brandon Moreno", "w": ["Alexandre Pantoja", "Brandon Royval", "Askar Askarov"], "added": "2026-12-26", "src": "https://www.sherdog.com/news/news/Deiveson-Figueiredo-says-hell-face-Brandon-Moreno-at-UFC-BJJ-on-Jan-21-204092"},
     {"lv": 3, "q": "How many MMA fights have Deiveson Figueiredo and Brandon Moreno had before their planned UFC BJJ grappling match?", "a": "Four", "w": ["Two", "Three", "Five"], "added": "2026-12-26", "src": "https://bloodyelbow.com/2026/12/21/deiveson-figueiredo-announces-unprecedented-fifth-meeting-with-brandon-moreno-at-ufc-bjj-15/"},
     {"lv": 2, "q": "Who did Sherdog name its 2026 Female Fighter of the Year?", "a": "Natalia Silva", "w": ["Kayla Harrison", "Alexa Grasso", "Jena Bishop"], "added": "2026-12-26", "src": "https://www.sherdog.com/news/articles/Sherdogs-2026-Female-Fighter-of-the-Year-204095"},
