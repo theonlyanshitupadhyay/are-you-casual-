@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Edit by hand only if you also run the validator:
 //   node agents/validate.js data/fightweek.js
 window.FIGHTWEEK = {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "event": "UFC Fight Night: Rodríguez vs. Garcia",
   "short": "UFC Dallas",
   "date": "2027-01-16",
@@ -16,6 +16,7 @@ window.FIGHTWEEK = {
     {"a": "Magomed Zaynukov", "b": "Piero Guaylupo", "div": "LW", "slot": "main"},
     {"a": "Steven Asplund", "b": "Gokhan Saricam", "div": "HW", "slot": "prelim"},
     {"a": "Jackson McVey", "b": "Douglas da Lapa", "div": "MW", "slot": "prelim"},
+    {"a": "Robert Valentin", "b": "Andre Petroski", "div": "MW", "slot": "prelim", "note": "Petroski replaces Gilbert Urbina; card position not yet announced"},
     {"a": "Ryan Spann", "b": "Louie Sutherland", "div": "HW", "slot": "prelim"},
     {"a": "Alden Coria", "b": "Michael Aljarouj", "div": "FLY", "slot": "prelim"},
     {"a": "Kennedy Nzechukwu", "b": "Elisha Ellison", "div": "HW", "slot": "prelim"},
@@ -29,7 +30,8 @@ window.FIGHTWEEK = {
     {"n": "Chidi Njokuani", "c": "US", "d": "WW", "b": 1988, "f": 1},
     {"n": "Kennedy Nzechukwu", "c": "NG", "d": "HW", "b": 1992, "f": 1},
     {"n": "Diego Ferreira", "c": "BR", "d": "LW", "b": 1985, "al": ["Carlos Diego Ferreira"], "f": 1},
-    {"n": "Douglas da Lapa", "c": "BR", "d": "MW", "b": 1999, "nk": "Robozinho", "f": 1}
+    {"n": "Douglas da Lapa", "c": "BR", "d": "MW", "b": 1999, "nk": "Robozinho", "f": 1},
+    {"n": "Andre Petroski", "c": "US", "d": "MW", "b": 1991, "f": 1}
   ],
   "questions": [
     {"lv": 1, "q": "Yair Rodríguez vs. Steve Garcia moved to Dallas. Which card was it first booked for?", "a": "UFC 335", "w": ["UFC 334", "UFC 336", "UFC 333"], "added": "2026-12-14", "src": "https://en.wikipedia.org/wiki/UFC_Fight_Night:_Rodr%C3%ADguez_vs._Garcia"},
@@ -48,7 +50,9 @@ window.FIGHTWEEK = {
     {"lv": 2, "q": "Which country does UFC newcomer Piero Guaylupo come from?", "a": "Peru", "w": ["Chile", "Ecuador", "Colombia"], "added": "2026-12-14", "src": "https://www.sherdog.com/news/news/UFC-adds-six-fights-to-2027-Dallas-card-including-Magomed-Zaynukov-203700"},
     {"lv": 2, "q": "Karolina Kowalkiewicz's opponent Sam Hughes is based in which city?", "a": "Dallas", "w": ["Houston", "Denver", "Albuquerque"], "added": "2026-12-14", "src": "https://www.sherdog.com/news/news/UFC-adds-six-fights-to-2027-Dallas-card-including-Magomed-Zaynukov-203700"},
     {"lv": 3, "q": "Which middleweight pulled out of his Dallas bout with Robert Valentin after hurting himself in grappling training?", "a": "Gilbert Urbina", "w": ["Jackson McVey", "Duško Todorović", "Vlasto Čepo"], "added": "2026-12-26", "src": "https://mmasucka.com/news/gilbert-urbina-withdraws-from-ufc-dallas-fight-vs-robert-valentin/"},
-    {"lv": 3, "q": "Douglas da Lapa makes his UFC debut in Dallas. Who did he stop on the Contender Series to earn his contract?", "a": "Davi Cabral", "w": ["Luis Francischinelli", "Greg Foster", "Emerson Richard"], "added": "2026-12-30", "src": "https://cagesidepress.com/2026/10/13/dana-whites-contender-series-season-10-week-10-results/"}
+    {"lv": 3, "q": "Douglas da Lapa makes his UFC debut in Dallas. Who did he stop on the Contender Series to earn his contract?", "a": "Davi Cabral", "w": ["Luis Francischinelli", "Greg Foster", "Emerson Richard"], "added": "2026-12-30", "src": "https://cagesidepress.com/2026/10/13/dana-whites-contender-series-season-10-week-10-results/"},
+    {"lv": 2, "q": "Who took Gilbert Urbina's place against Robert Valentin on the Dallas card?", "a": "Andre Petroski", "w": ["Cody Brundage", "Jacob Malkoun", "Brunno Ferreira"], "added": "2026-12-31", "src": "https://sports.yahoo.com/mma/articles/ufc-dallas-vacancy-filled-andre-004536315.html"},
+    {"lv": 3, "q": "Andre Petroski ended a three-fight losing run in November 2026 by stopping which opponent?", "a": "Mantas Kondratavičius", "w": ["Cody Brundage", "Azamat Bekoev", "Julien Leblanc"], "added": "2026-12-31", "src": "https://en.wikipedia.org/wiki/Andre_Petroski"}
   ],
   "sources": [
     "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
@@ -63,6 +67,10 @@ window.FIGHTWEEK = {
     "https://www.sherdog.com/fighter/Douglas-da-Lapa-374446",
     "https://www.sherdog.com/news/news/Gilbert-Urbina-withdraws-from-Robert-Valentin-bout-at-UFC-Dallas-204133",
     "https://agentmma.com/news/94147-douglas-da-lapa-to-face-jackson-mcvey-at-ufc-dallas-on-january-16",
-    "https://cagesidepress.com/2026/10/13/dana-whites-contender-series-season-10-week-10-results/"
+    "https://cagesidepress.com/2026/10/13/dana-whites-contender-series-season-10-week-10-results/",
+    "https://sports.yahoo.com/mma/articles/ufc-dallas-vacancy-filled-andre-004536315.html",
+    "https://middleeasy.com/mma-news/andre-petroski-robert-valentin-ufc-dallas-replacement/",
+    "https://en.wikipedia.org/wiki/Andre_Petroski",
+    "https://www.ufc.com/athlete/andre-petroski"
   ]
 };

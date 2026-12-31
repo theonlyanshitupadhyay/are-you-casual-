@@ -2,10 +2,16 @@
 // checked by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/updates.js
 window.UPDATES = {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "champions": {},
   "fighters": [],
   "questions": [
+    {"lv": 2, "q": "Who has been booked as Alex Apodaca's opponent for her UFC debut at the Meta APEX on February 27, 2027?", "a": "Darya Zheleznyakova", "w": ["Bella Mir", "Alice Pereira", "Loopy Godinez"], "added": "2026-12-31", "src": "https://www.mmamania.com/ufc-fight-announcements/494546/fighter-who-pulled-off-historic-bella-mir-upset-books-octagon-debut-at-ufc-vegas-126"},
+    {"lv": 3, "q": "Alex Apodaca won her UFC contract with a big Contender Series upset over which unbeaten prospect?", "a": "Bella Mir", "w": ["Alice Pereira", "Darya Zheleznyakova", "Alexia Thainara"], "added": "2026-12-31", "src": "https://sports.yahoo.com/mma/articles/ufc-newcomer-booked-debut-fight-130006274.html"},
+    {"lv": 2, "q": "After a brawl at the HYPE Armenia press conference, Shara Magomedov apologized to the father of which fighter?", "a": "Giga Chikadze", "w": ["Arman Tsarukyan", "Movsar Evloev", "Merab Dvalishvili"], "added": "2026-12-31", "src": "https://middleeasy.com/mma-news/shara-magomedov-apology-giga-chikadze-father-tsarukyan/"},
+    {"lv": 3, "q": "Which UFC lightweight was Giga Chikadze's grappling opponent at HYPE Armenia and stepped in to break up his brawl with Shara Magomedov?", "a": "Arman Tsarukyan", "w": ["Mateusz Gamrot", "Islam Makhachev", "Beneil Dariush"], "added": "2026-12-31", "src": "https://middleeasy.com/mma-news/shara-magomedov-apology-giga-chikadze-father-tsarukyan/"},
+    {"lv": 2, "q": "Jon Jones called a UFC comeback very unlikely this week. He has severe arthritis in which joint?", "a": "His left hip", "w": ["His right knee", "His left shoulder", "His lower back"], "added": "2026-12-31", "src": "https://www.cbssports.com/ufc/news/jon-jones-possible-ufc-return-heavyweight-division-is-wide-open/"},
+    {"lv": 2, "q": "Paddy Pimblett says the UFC has told him to expect his next fight in which month of 2027?", "a": "March", "w": ["January", "May", "July"], "added": "2026-12-31", "src": "https://agentmma.com/news/94567-paddy-pimblett-told-he-fights-in-march-2027-topuria-unlikely-opponent"},
     {"lv": 2, "q": "Who will Rafael Fiziev face in the UFC Vegas 126 main event on February 27, 2027?", "a": "Esteban Ribovics", "w": ["Mateusz Gamrot", "Renato Moicano", "Beneil Dariush"], "added": "2026-12-30", "src": "https://sports.yahoo.com/mma/articles/rafael-fiziev-vs-esteban-ribovics-204833181.html"},
     {"lv": 3, "q": "Which lightweight did Rafael Fiziev knock out at UFC Baku in June 2026?", "a": "Manuel Torres", "w": ["Grant Dawson", "Jalin Turner", "Chris Duncan"], "added": "2026-12-30", "src": "https://boxingnews.com/news/rafael-fiziev-esteban-ribovics-ufc-vegas-126"},
     {"lv": 3, "q": "Esteban Ribovics, Fiziev's next opponent, suffered his April 2026 loss against which fighter?", "a": "Mateusz Gamrot", "w": ["Renato Moicano", "Grant Dawson", "Jalin Turner"], "added": "2026-12-30", "src": "https://sports.yahoo.com/mma/articles/rafael-fiziev-vs-esteban-ribovics-204833181.html"},

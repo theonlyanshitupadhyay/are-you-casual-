@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Run the validator after any hand edit:
 //   node agents/validate.js data/bios.js
 window.BIOS = {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "facts": [
     {"n": "Alex Pereira", "k": "job",
      "clue": "worked at a tyre repair shop from the age of about 12 before becoming a fighter",
@@ -97,7 +97,7 @@ window.BIOS = {
     {"n": "Brock Lesnar", "k": "sport",
      "clue": "won the Division I heavyweight college wrestling title for the University of Minnesota in 2000",
      "ask": "What did Brock Lesnar win as a college wrestler?",
-     "a": "NCAA wrestling champion",
+     "a": "Minnesota national champion",
      "src": ["https://www.fox9.com/sports/gophers-honor-former-wrestler-wwe-star-brock-lesnar-on-20th-anniversary-of-ncaa-championship", "https://www.si.com/extra-mustard/2015/03/25/wwe-ufc-brock-lesnar-college-minnesota"], "lang": ["en", "en"], "added": "2026-12-14"},
     {"n": "Brock Lesnar", "k": "life",
      "clue": "was a headline star in scripted professional wrestling before he ever fought in the Octagon",
@@ -418,7 +418,42 @@ window.BIOS = {
      "clue": "was a two-time NCAA Division I All-American wrestler at 158 pounds for Eastern Illinois",
      "ask": "What did Matt Hughes achieve as a college wrestler?",
      "a": "Eastern Illinois All-American",
-     "src": ["https://www.dailyeasternnews.com/2005/11/09/easterns-own-champion/", "https://nwhof.org/blog/dg-inductees/matt-hughes"], "lang": ["en", "en"], "added": "2026-12-30"}
+     "src": ["https://www.dailyeasternnews.com/2005/11/09/easterns-own-champion/", "https://nwhof.org/blog/dg-inductees/matt-hughes"], "lang": ["en", "en"], "added": "2026-12-30"},
+    {"n": "Kamaru Usman", "k": "origin",
+     "clue": "spent his early childhood in Auchi in Edo State before his family settled in Arlington, Texas",
+     "ask": "Where was Kamaru Usman born and raised?",
+     "a": "Nigeria, then USA",
+     "src": ["https://www.espn.com/espn/feature/story/_/page/Coverstory-April2021/the-reign-kamaru-usman", "https://en.wikipedia.org/wiki/Kamaru_Usman"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Kamaru Usman", "k": "sport",
+     "clue": "won a Division II national wrestling title for Nebraska-Kearney in 2010",
+     "ask": "What did Kamaru Usman win as a college wrestler?",
+     "a": "Nebraska-Kearney national champion",
+     "src": ["https://www.espn.com/espn/feature/story/_/page/Coverstory-April2021/the-reign-kamaru-usman", "https://sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Kamaru-Usman-146231"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Leon Edwards", "k": "origin",
+     "clue": "was born in Kingston and moved to Aston, Birmingham, with his mother and brother at about age nine",
+     "ask": "Where was Leon Edwards born and raised?",
+     "a": "Jamaica, then England",
+     "src": ["https://africa.espn.com/mma/story/_/id/27208469/mma-saved-being-dead-prison-dead-broke", "https://en.wikipedia.org/wiki/Leon_Edwards"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Robbie Lawler", "k": "origin",
+     "clue": "was born in San Diego and moved to Bettendorf, Iowa, as a youngster, taking up wrestling in high school there",
+     "ask": "Where was Robbie Lawler born and raised?",
+     "a": "California, then Iowa",
+     "src": ["https://www.ufc.com/news/lawler-file", "https://en.wikipedia.org/wiki/Robbie_Lawler"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Tyron Woodley", "k": "sport",
+     "clue": "won Missouri's first Big 12 wrestling title and was a two-time Division I All-American there",
+     "ask": "What did Tyron Woodley achieve as a college wrestler?",
+     "a": "Missouri All-American",
+     "src": ["https://mutigers.com/news/2019/11/14/general-mizzou-hall-of-fame-feature-tyron-woodley", "https://nwhof.org/hall_of_fame/bio/5930"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Colby Covington", "k": "sport",
+     "clue": "placed fifth at the 2011 NCAA Division I wrestling championships for Oregon State",
+     "ask": "What did Colby Covington achieve as a wrestler at Oregon State?",
+     "a": "Oregon State All-American",
+     "src": ["https://osubeavers.com/news/2011/3/19/207853993", "https://nwhof.org/hall_of_fame/bio/12308"], "lang": ["en", "en"], "added": "2026-12-31"},
+    {"n": "Jorge Masvidal", "k": "journey",
+     "clue": "built a reputation in filmed backyard brawls in Miami, twice beating a protégé of Kimbo Slice",
+     "ask": "How did Jorge Masvidal first make a name for himself as a fighter?",
+     "a": "Backyard street fights",
+     "src": ["https://africa.espn.com/mma/story/_/id/27931280/from-miami-brawler-ufc-star-jorge-masvidal-always-bmf", "https://www.ufc.com/news/masvidal-de-la-calle-la-jaula"], "lang": ["en", "es"], "added": "2026-12-31"}
   ],
   "checked": {
     "Charles Oliveira": "2026-12-06",
@@ -484,6 +519,14 @@ window.BIOS = {
     "Khamzat Chimaev": "2026-12-30",
     "Paulo Costa": "2026-12-30",
     "Yoel Romero": "2026-12-30",
-    "Matt Hughes": "2026-12-30"
+    "Matt Hughes": "2026-12-30",
+    "Kamaru Usman": "2026-12-31",
+    "Leon Edwards": "2026-12-31",
+    "Belal Muhammad": "2026-12-31",
+    "Jack Della Maddalena": "2026-12-31",
+    "Robbie Lawler": "2026-12-31",
+    "Tyron Woodley": "2026-12-31",
+    "Colby Covington": "2026-12-31",
+    "Jorge Masvidal": "2026-12-31"
   }
 };
