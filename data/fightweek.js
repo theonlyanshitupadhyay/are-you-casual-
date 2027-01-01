@@ -2,7 +2,7 @@
 // by agents/validate.js before it is kept. Edit by hand only if you also run the validator:
 //   node agents/validate.js data/fightweek.js
 window.FIGHTWEEK = {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "event": "UFC Fight Night: Rodríguez vs. Garcia",
   "short": "UFC Dallas",
   "date": "2027-01-16",
@@ -71,6 +71,7 @@ window.FIGHTWEEK = {
     "https://sports.yahoo.com/mma/articles/ufc-dallas-vacancy-filled-andre-004536315.html",
     "https://middleeasy.com/mma-news/andre-petroski-robert-valentin-ufc-dallas-replacement/",
     "https://en.wikipedia.org/wiki/Andre_Petroski",
-    "https://www.ufc.com/athlete/andre-petroski"
+    "https://www.ufc.com/athlete/andre-petroski",
+    "https://www.si.com/fannation/mma/news/ufc-dallas-adds-short-notice-fight-just-weeks-before-first-ufc-event-of-2027"
   ]
 };
